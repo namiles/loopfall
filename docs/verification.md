@@ -6,8 +6,8 @@ Results are **pass**, **fail**, **partial** or **not run**. An unrun check is ne
 **Environment:** macOS (Darwin 27.2), Node v26.3.0, Brave Browser (Chromium) in headless mode, driven over
 the DevTools protocol from a local script; then Brave 158 (Chromium) in a normal window at 1496×695, driven
 through the Claude in Chrome extension with real mouse clicks and key presses. **Both runs use the same
-engine (Chromium); no second engine was used.** Firefox and Safari are
-installed but were not run. No checks were run by a human tester. Every browser result below comes
+engine (Chromium).** On 2026-12-08 the browser tests and the smoke test also ran in **Firefox 161 (Gecko)**,
+headless, driven over WebDriver BiDi from a local script. **Safari (WebKit) was not run.** No checks were run by a human tester. Every browser result below comes
 from scripted, automated checks, not from a person playing the game.
 
 ## How to rerun
@@ -29,6 +29,7 @@ Use the quoted glob above.
 | `node --test 'tests/*.test.js'` | **pass**: 121 tests, 0 failed | bridgeid, election, content, evaluate, consequences, feedback, state, assets (now also: every runtime sprite has an anchor and size; the board's sprites exist; every sprite ≤ 500 KB), zero-tests guard |
 | `tests/index.html` (headless Chromium; Brave 158 window) | **pass**: 114 tests, 0 failed | Same modules without the 5 asset tests and the guard, which need `node:fs` |
 | `tests/smoke.html` (headless Chromium, 1280×720) | **pass**: 75 checks, 0 failed (4 runs in a row) | Plays all 8 rounds through the Ledger only, with one invalid and one wrong submission, Hint, Restart Cancel and Confirm. Now also: the illustrated view loads, the toggle switches both ways and keeps focus, islands ≥ 96 px in every round, and no board label overlaps another label, a bridge or the board's edge (every round unsolved and solved, plus the wrong answer) |
+| `tests/index.html` and `tests/smoke.html` in headless Firefox 161 (rerun 2026-12-08 after T064–T075) | **pass**: 114 tests; 75 checks, 0 failed | Illustrated view, smallest island 100 px, all label checks clear. Screenshots of L4-R2 solved and the L3-R1 loop answer match Chromium. Not run in Firefox: art blocked, reduced motion |
 | `tests/smoke.html` with `*/assets/sprites/*` blocked | **pass**: 71 checks, 0 failed | Schematic view, toggle disabled with a note; the same label checks pass in the schematic view. See SC-007 |
 | `tests/smoke.html` in a Brave 158 window | **pass** earlier (53 checks), **not rerun** after the illustrated view | |
 
@@ -54,7 +55,7 @@ Defects found and fixed in this session (rechecked in the same window):
 Checked in the Brave 158 window and headless Chromium:
 
 - Every round, unsolved, solved and after each of the 12 wrong-answer fixtures, in both views: no label overlaps another label, and none is clipped. (A temporary in-page script, the same check as the smoke test's; removed afterwards.)
-- Smallest island at 1280×720: 100 px (L2-R2 and L4-R2, the tallest maps); 136 px on the triangle.
+- Smallest island at 1280×720: **correction (2026-12-08)**: the 100 px recorded here on 2026-12-07 measured the sprite's box, including transparent padding. After the trim pass (T064) the same measure gives the visible island: it was 70 px, below the 96 px requirement. Islands were enlarged; the smallest is now **98 px** (L2-R2 and L4-R2), in Chromium and Firefox.
 - Effects, measured: birds fly every forwarding bridge from the Designated end to the root port and are gone after 1.3 s; a perched bird sits on each blocked gate; the Level 4 crumble steps through 6 frames in 1.2 s; fallen bridges sag (1.2 s); unreachable islands drift (1.4 s); islands bob; clouds drift. With `prefers-reduced-motion: reduce`: 0 animations, no birds in flight, no crumble; the perched bird (static) stays.
 - Requests: 49, all to `http://127.0.0.1:8000`.
 
@@ -65,7 +66,21 @@ Defects found and fixed while building it:
 3. Schematic labels overlapped in solved boards ("Forwarding" on gate labels; the twin bridges' gate labels ran together). Both views now use one placement method: the link label outside the shape, gate labels inside, each set off its bridge by a computed clearance and slid along it until clear of other labels, islands and bridges.
 4. Intermittent smoke failures: one dropped sprite request disabled all art (each sprite now gets one retry, and the reason is logged when art is unavailable), and the first screen could take over 3 s with a cold cache (the test now waits up to 15 s).
 
-Still a readability point (not a defect by the checks): on the triangle, four gate labels share one row above the bottom bridge; each is nearest its own gate, but a player might pair them wrongly.
+Readability fix (2026-12-08): on the triangle, four gate labels used to share one row above the bottom bridge, so a player could pair a label with the wrong gate. Every label that sits away from its gate now has a thin dotted leader to that gate, in both views. Placement avoids leaders crossing labels, and later labels keep clear of earlier leaders; the smoke test checks that no leader crosses a label.
+
+## Remaining US5 art (T064–T066, T074, T075), 2026-12-08
+
+- Trim pass, icons, storm arc, favicons, panel ornament, screenshot and card: smoke 75/75 (Chromium, Firefox), 71/71 with sprites blocked, browser tests 114/114, Node 121/121.
+- Reduced motion on the loop board (three storm arcs): 0 animations.
+- Icons were checked by screenshot in the Ledger (crown, lantern, pennant, speed bars) and on Hint and Restart, in Chromium and Firefox. They are decorative (`aria-hidden`); the text beside each carries the meaning. The colour-vision review (T072) was not repeated for the new icons.
+- `docs/screenshot.webp` 29,496 bytes (≤ 500 KB) and `docs/arcade-card.webp` 53,002 bytes (≤ 1 MB), both with every value label hidden.
+
+## Board fixes from play feedback, 2026-12-08
+
+- Clouds no longer jump back when the board redraws: drift and island bobbing follow a page-wide clock. In the Brave 158 window, three real island clicks redrew the backdrop; the largest frame-to-frame cloud move was 0.09 px.
+- No focus box after a mouse click on the map; Tab still shows the board's own ring (checked in the Brave window).
+- Twin Bridges (L3-R2): the two bridges were about 17 units apart and their gatehouses overlapped. Now the smallest gap between two gates' click areas is 34 px (illustrated) and 26 px (schematic); real clicks in the Brave window each set the intended gate.
+- Every round now uses the same game area (720×504 px at 1280×720 in both views, before: 189–504 px); the map is scaled to fit and centred. Smoke 75/75, 71/71 with sprites blocked.
 
 ## Colour-vision review (T072), 2026-12-07
 
@@ -116,7 +131,7 @@ Note: `python3 -m http.server` lets the browser cache modules. After editing fil
 | SC-009 sources cited, content reviewed | **fail / not done** | Sources in `data/levels.json` have `verifiedBy: null`, URLs and sections are marked "TODO: confirm (task T009)", and every briefing has `sourceIds: []`. No content review has been done (T080) |
 | SC-010 1280×720 and 360 px | **partial** | Screenshots at 1280×720 (L2-R2, L3-R1, L3-R2, L4-R2): actions, Ledger and feedback are visible without page scroll when the feedback is short. With the worked solution or long feedback, the page scrolls; the action bar is sticky, so it stays visible. At 360×740 the Ledger is the default, has no horizontal scroll after the fix, and the action bar is visible. Only one browser was checked |
 | SC-011 reduced motion | **pass** (automated) | With `prefers-reduced-motion: reduce` emulated, `document.getAnimations()` is 0 in the illustrated view after a correct answer (4 without it, plus 2 birds in flight) and in the Level 4 pre-fall view (7 without it, plus the crumble). No information is carried only by motion: "Forwarding", "Storm", "Fallen" and "Unreachable" are static text, and the perched bird is static |
-| SC-012 asset record | **pass** (automated) | assets.test: manifest ↔ disk, bytes, provenance, budgets, anchors and sizes. 28 assets: favicon, logotype and 26 sprites (180 KB of sprites; `assets/` 504 KB in all, including the 231 KB source `.blend`) |
+| SC-012 asset record | **pass** (automated) | assets.test: manifest ↔ disk, bytes, provenance, budgets, anchors and sizes. 46 assets: 26 sprites (176 KB), 18 icons and favicons, the README screenshot and the Arcade card |
 
 ## Constitution evidence gates
 
@@ -129,11 +144,10 @@ Note: `python3 -m http.server` lets the browser cache modules. After editing fil
 | C5 no scores, timers or penalties | **pass** (by inspection) | No points, lives, timers or streaks in the UI; the summary shows completed, attempts and assistance separately |
 | C6 static, self-contained | **pass** | SC-008 |
 | C7 docs agree; fresh checkout | **partial** | README written from the implemented behaviour; fresh-checkout run by another person not done (T083) |
-| C8 art budget and provenance | **partial** | Budgets and provenance pass; Blender art pipeline, illustrated board, effects and colour-vision review done. Open: A10 UI ornament (T066), a separate trim pass (T064), README screenshot and card (T074, T075) |
+| C8 art budget and provenance | **pass** (automated) | Budgets and provenance pass for all 46 assets; screenshot and card are rendered with labels hidden (OC-2). The colour-vision review covered the board sprites, not the new Ledger icons |
 
 ## Not done in this pass
 
 - T009 source verification, T011 second-person fixture review, T080 content review, T081 teammate evidence review, T082 playtest and T083 fresh checkout all need people.
-- US5: A10 UI ornament (T066), sprite trim pass (T064), SVG icons (T065). The illustrated view was checked only in Chromium.
-- T074 README screenshot and T075 card: not captured.
+- The illustrated view was checked in Chromium and Firefox, not Safari.
 - T084 GitHub Pages: not published.

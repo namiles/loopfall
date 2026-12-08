@@ -4,6 +4,8 @@
 
 Loopfall is a browser game for networking students who have met switches but not yet the Spanning Tree Protocol. You play as the Warden of a sky archipelago, where each floating island is a switch (a bridge) and each rope bridge is a link. You decide which island is the root and which gates stay open so that every island has exactly one way home. Each round explains the result, so you can use what you learned in the next challenge.
 
+![Loopfall's illustrated map: four floating islands, Ridge crowned as the root, joined by rope bridges with gatehouses, one gate closed](docs/screenshot.webp)
+
 A project from **NAF AC6 — Loop Engineering, Spec-Driven Development & the Future of VibeOps**.
 
 | Project | Details |
@@ -117,7 +119,7 @@ Then, with the server running, open **http://127.0.0.1:8000/tests/** (engine tes
 
 ## Known limitations and next steps
 
-- **Known limitation:** the illustrated view has been checked only in Chromium, and its colour-vision review used simulations, not testers. The A10 UI ornament and the README screenshot are not done.
+- **Known limitation:** the illustrated view has been checked in Chromium and Firefox but not Safari, and its colour-vision review used simulations, not testers.
 - **Known limitation:** sources and teaching text have not been checked against IEEE 802.1D by a reviewer, and no playtest has been run.
 - **Next improvement:** verify the references and review every briefing and explanation against them, because accurate explanations matter more to learning than art.
 
@@ -127,6 +129,6 @@ Found an incorrect answer or unclear explanation? Open an issue with the level/r
 
 Created by [YOUR NAME / GITHUB HANDLE]. Workshop by John Capobianco, Joksan Flores, and Elliot Conner. Adapted from the [NAF AC6 workshop materials](https://github.com/automateyournetwork/NAF_AC6) and [Networking Video Game Starter Kit](https://github.com/automateyournetwork/NetworkingVideoGameStarterKit), using [GitHub Spec Kit](https://github.com/github/spec-kit).
 
-**Assets and dependencies:** no third-party code or assets. The favicon and logotype are original SVGs, and the sprites are original Blender renders (`assets/src/`), all made with AI assistance; provenance is in `assets/manifest.json`.
+**Assets and dependencies:** no third-party code or assets. The favicon and logotype are original SVGs, the sprites are original Blender renders (`assets/src/`), and the README screenshot and Arcade card are captures of the game's own board with labels hidden (`assets/src/capture.html`), all made with AI assistance; provenance is in `assets/manifest.json`.
 
 **License:** Apache License 2.0. See [LICENSE](LICENSE).

@@ -4,6 +4,9 @@ import { roleWord } from '../engine/feedback.js';
 import { h } from './dom.js';
 
 const SPEED = { '10M': '10 Mb/s', '100M': '100 Mb/s', '1G': '1 Gb/s', '10G': '10 Gb/s' };
+// A12/A5 icons (decorative; every role and speed is also written as text).
+const ROLE_ICON = { root: 'lantern', designated: 'pennant', blocked: 'portcullis' };
+const icon = (name) => (name ? h('span', { class: `icon icon-${name}`, 'aria-hidden': 'true' }) : null);
 
 /**
  * @param o { topology, root, roles, showRoles, canCrown, rootLocked, roleOptions: string[] (empty = not editable),
@@ -52,7 +55,7 @@ export function renderLedger(o) {
       h(
         'tr',
         { class: `island-row ${o.wrong.has(b.id) ? 'wrong' : ''}` },
-        h('th', { scope: 'rowgroup', colspan: 3 }, `${b.name} `, h('span', { class: 'value' }, `${b.priority} · ${b.mac}`), o.root === b.id ? ' · Root' : '', o.wrong.has(b.id) ? h('strong', { class: 'wrong-text' }, ' · Wrong') : null),
+        h('th', { scope: 'rowgroup', colspan: 3 }, `${b.name} `, h('span', { class: 'value' }, `${b.priority} · ${b.mac}`), o.root === b.id ? [' · ', icon('crown'), 'Root'] : '', o.wrong.has(b.id) ? h('strong', { class: 'wrong-text' }, ' · Wrong') : null),
       ),
       ...own.map((p) => {
         const role = o.roles[p.key] ?? null;
@@ -65,14 +68,14 @@ export function renderLedger(o) {
               h('option', { value: '', selected: !role }, 'Not set'),
               ...o.roleOptions.map((r) => h('option', { value: r, selected: role === r }, roleWord(r))),
             )
-          : h('span', {}, o.showRoles === 'none' ? 'Not decided in this level' : roleWord(shown));
+          : h('span', {}, o.showRoles === 'none' ? 'Not decided in this level' : [icon(ROLE_ICON[shown]), roleWord(shown)]);
         const status = o.statusText(p.key);
         return h(
           'tr',
           { class: o.wrong.has(p.key) ? 'wrong' : '' },
           h('th', { scope: 'row', class: 'value' }, formatPid(p.port)),
-          h('td', {}, `${byId.get(p.toward).name} `, h('span', { class: 'value' }, p.towardPort), h('br'), h('span', { class: 'value muted' }, `${SPEED[p.link.speed]} · cost ${p.link.cost}`)),
-          h('td', {}, cell, status ? h('div', { class: status === 'Wrong' ? 'wrong-text' : 'muted small' }, status) : null),
+          h('td', {}, `${byId.get(p.toward).name} `, h('span', { class: 'value' }, p.towardPort), h('br'), h('span', { class: 'value muted' }, icon(`speed-${p.link.speed.toLowerCase()}`), `${SPEED[p.link.speed]} · cost ${p.link.cost}`)),
+          h('td', {}, o.roleOptions.length ? icon(ROLE_ICON[role]) : null, cell, status ? h('div', { class: status === 'Wrong' ? 'wrong-text' : 'muted small' }, /hears/.test(status) ? icon('ear') : null, status) : null),
         );
       }),
     );

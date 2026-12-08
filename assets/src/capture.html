@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Capture page for the README screenshot (T074) and the Arcade card A14 (T075). Not loaded by the game.
+     It draws a real round, solved, in the illustrated view with every label hidden (FR-039, plan X4).
+     Open /assets/src/capture.html?round=L2-R2 (add &card for the 16:9 card with the logotype).
+     Authored with AI assistance (Claude Code). -->
+<base href="../../">
+<title>Loopfall capture</title>
+<link rel="stylesheet" href="./style.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { background: #2c2858; }
+  .board-wrap { position: fixed; inset: 0; border-radius: 0; display: grid; place-items: center; animation: none !important; }
+  .board-wrap .board { width: 100%; height: 100%; max-height: none; }
+  .logo-card { position: fixed; left: 4%; top: 5%; width: 26%; filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.45)); }
+  * { animation-play-state: paused !important; }
+</style>
+</head>
+<body data-pending>
+<div class="board-wrap illustrated"></div>
+<script type="module">
+import { elect } from './engine/election.js';
+import { renderBoard } from './render/board.js';
+import { loadArt } from './render/sprites.js';
+
+const q = new URLSearchParams(location.search);
+const doc = await (await fetch('./data/levels.json')).json();
+const round = doc.levels.flatMap((l) => l.rounds).find((r) => r.id === (q.get('round') ?? 'L2-R2'));
+const result = await loadArt();
+if (!result.available) throw new Error(`art unavailable: ${result.reason}`);
+const art = Object.fromEntries(result.manifest.assets.filter((a) => a.runtime && a.anchor && a.size)
+  .map((a) => [a.id, { file: a.file, width: a.size.width, height: a.size.height, anchor: a.anchor, frames: a.frames }]));
+const { root, roles } = elect(round.topology);
+const board = renderBoard({
+  topology: round.topology, fallen: null, root, roles, showRoles: 'all', canCrown: false, canSetRoles: false,
+  lit: true, wrong: new Set(), consequences: null, labels: 'hidden', view: 'illustrated', art,
+  onCrown() {}, onCycle() {},
+});
+board.removeAttribute('tabindex');
+document.querySelector('.board-wrap').append(board);
+if (q.has('card')) document.body.append(Object.assign(document.createElement('img'), { src: './assets/icons/logotype.svg', className: 'logo-card', alt: 'Loopfall' }));
+await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+document.body.removeAttribute('data-pending');
+</script>
+</body>
+</html>

@@ -112,10 +112,13 @@ export function playEffects(svg, o) {
       const island = svg.querySelector(`.island[data-bridge="${id}"]`);
       const sprite = island?.querySelector('.island-sprite');
       if (!island || !sprite || !crumble) continue;
+      // Both sprites share one render scale, so the crumble sits on the island sprite's anchor.
+      const base = o.art[(sprite.getAttribute('href') ?? '').match(/([^/]+)\.webp$/)?.[1]];
+      if (!base) continue;
       const box = sprite.getBBox();
-      const scale = box.width / crumble.width;
-      const cx = box.x + crumble.anchor.x * scale;
-      const cy = box.y + crumble.anchor.y * scale;
+      const scale = box.width / base.width;
+      const cx = box.x + base.anchor.x * scale;
+      const cy = box.y + base.anchor.y * scale;
       const wrap = el('g', { transform: `translate(${cx} ${cy})`, class: 'crumble' });
       const clip = sheet(crumble, scale);
       wrap.append(clip.box);

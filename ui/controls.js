@@ -20,10 +20,10 @@ export function actionBar({ tier, solved, blocked, onHint, onSolution, onSubmit,
   return h(
     'div',
     { class: 'actions', role: 'group', 'aria-label': 'Round actions' },
-    h('button', { 'data-fid': 'hint', disabled: solved || blocked || tier >= 2, onClick: onHint }, tier === 0 ? 'Hint' : 'Next hint'),
+    h('button', { 'data-fid': 'hint', disabled: solved || blocked || tier >= 2, onClick: onHint }, h('span', { class: 'icon icon-hint', 'aria-hidden': 'true' }), tier === 0 ? 'Hint' : 'Next hint'),
     h('button', { 'data-fid': 'solution', disabled: solved || blocked || tier < 2 || tier >= 3, onClick: onSolution }, 'Worked solution'),
     h('button', { class: 'primary', 'data-fid': 'submit', disabled: solved || blocked, onClick: onSubmit }, 'Submit'),
     h('button', { 'data-fid': 'next', disabled: !solved, onClick: onNext }, nextLabel),
-    h('button', { 'data-fid': 'restart', onClick: onRestart }, 'Restart'),
+    h('button', { 'data-fid': 'restart', onClick: onRestart }, h('span', { class: 'icon icon-restart', 'aria-hidden': 'true' }), 'Restart'),
   );
 }

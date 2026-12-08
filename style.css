@@ -31,7 +31,8 @@ body {
 }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-svg :focus-visible { outline: none; }
+/* Board targets draw their own ring on keyboard focus (below); after a mouse click there is no box. */
+svg :focus, svg :focus-visible { outline: none; }
 svg .island:focus-visible .island-body, svg .gate:focus-visible .gate-hit { stroke: var(--focus); stroke-width: 4; }
 
 .visually-hidden {
@@ -77,8 +78,9 @@ main { padding: 0 1rem 1rem; max-width: 1400px; margin: 0 auto; }
 .prefall p { margin: 0.25rem 0; }
 .play { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; align-items: start; }
 .play.map-hidden { grid-template-columns: minmax(0, 1fr); }
-.board-wrap { background: linear-gradient(180deg, #e7e3f8, #f5f2ea); border-radius: 8px; }
-.board { width: 100%; height: auto; max-height: 52vh; display: block; }
+/* One game area for every round and both views: the map is scaled to fit and centred inside it. */
+.board-wrap { background: linear-gradient(180deg, #e7e3f8, #f5f2ea); border-radius: 8px; height: min(70vh, 520px); }
+.board { width: 100%; height: 100%; display: block; }
 .side { display: grid; gap: 0.75rem; }
 
 .feedback { border-top: 2px solid var(--stone); margin-top: 0.5rem; padding: 0.25rem 0 0.25rem; }
@@ -165,7 +167,7 @@ dialog::backdrop { background: rgb(20 16 40 / 0.55); }
 @media (max-width: 719px) {
   main { padding: 0 0.5rem 0.5rem; }
   .play { grid-template-columns: minmax(0, 1fr); }
-  .board { max-height: 40vh; }
+  .board-wrap { height: min(42vh, 360px); }
   .table-scroll { max-height: 45vh; }
   .ledger { font-size: 0.85rem; }
   .actions button { flex: 1 1 auto; padding: 0.4rem 0.5rem; }
@@ -179,7 +181,6 @@ dialog::backdrop { background: rgb(20 16 40 / 0.55); }
     url("./assets/sprites/clouds-mid.webp") repeat-x 0 18% / 768px auto,
     linear-gradient(180deg, #2c2860 0%, #5b5299 45%, #a99fd8 80%, #d9d1f3 100%);
 }
-.board.illustrated { max-height: 70vh; }
 .board.illustrated .island-body, .board.illustrated .gate-hit { fill: transparent; stroke: none; }
 .board.illustrated .island.crowned .island-body { stroke: none; }
 .board.illustrated .island.dark { opacity: 1; }
@@ -203,3 +204,47 @@ dialog::backdrop { background: rgb(20 16 40 / 0.55); }
 .board.illustrated .island-name { font-size: 19px; }
 .board.illustrated .root-label { font-size: 13px; }
 .board.illustrated .island:focus-visible .island-body, .board.illustrated .gate:focus-visible .gate-hit { stroke: #ffffff; stroke-width: 5; }
+/* Leader from a gate to its label (both views). */
+.board .leader { stroke: #5a5470; stroke-width: 1.25; stroke-dasharray: 3 2; pointer-events: none; }
+.board.illustrated .leader { stroke: #f5f2ea; stroke-width: 1.5; opacity: 0.85; }
+
+/* A12 / A5 icons: monochrome SVG masks, coloured by the text colour (or a role colour below).
+   If an icon fails to load, the mask hides it; the text beside it carries the meaning. */
+.icon {
+  display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.17em; margin-right: 0.3em;
+  background: currentColor; -webkit-mask: var(--i) no-repeat center / contain; mask: var(--i) no-repeat center / contain;
+}
+.icon-crown { --i: url("./assets/icons/icon-crown.svg"); color: #8a6508; }
+.icon-lantern { --i: url("./assets/icons/icon-lantern.svg"); color: #b35c00; }
+.icon-pennant { --i: url("./assets/icons/icon-pennant.svg"); color: #1d6b5a; }
+.icon-portcullis { --i: url("./assets/icons/icon-portcullis.svg"); color: #4a4560; }
+.icon-ear { --i: url("./assets/icons/icon-ear.svg"); }
+.icon-hint { --i: url("./assets/icons/icon-hint.svg"); }
+.icon-restart { --i: url("./assets/icons/icon-restart.svg"); }
+.icon-speed-10m { --i: url("./assets/icons/icon-speed-10m.svg"); }
+.icon-speed-100m { --i: url("./assets/icons/icon-speed-100m.svg"); }
+.icon-speed-1g { --i: url("./assets/icons/icon-speed-1g.svg"); }
+.icon-speed-10g { --i: url("./assets/icons/icon-speed-10g.svg"); }
+.ledger .icon-speed-10m, .ledger .icon-speed-100m, .ledger .icon-speed-1g, .ledger .icon-speed-10g { width: 0.95em; height: 0.95em; }
+.ledger td > .icon + select { vertical-align: middle; }
+
+/* A10 UI frame: a thin inner rule with gilt corner studs on panels; button states. */
+.panel { position: relative; border: 1px solid #cdbf9f; outline: 1px solid rgb(184 134 11 / 0.35); outline-offset: -7px; }
+.panel::before, .panel::after {
+  content: ""; position: absolute; width: 10px; height: 10px; top: 3px; transform: rotate(45deg);
+  background: linear-gradient(135deg, #e3c169, #a87908); border-radius: 2px; pointer-events: none;
+}
+.panel::before { left: 3px; }
+.panel::after { right: 3px; }
+button:not(:disabled):hover { background: #efe8d8; }
+button.primary:not(:disabled):hover { background: #3a3650; }
+button.danger:not(:disabled):hover { background: #8f2418; }
+button:not(:disabled):active { transform: translateY(1px); }
+button .icon { margin-right: 0.35em; }
+
+/* A7 storm: a lightning arc on each loop bridge; it flickers only when motion is allowed. */
+.board .storm-arc { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .board .storm-arc { animation: flicker 1.6s steps(1) infinite; }
+  @keyframes flicker { 0%, 100% { opacity: 1; } 45% { opacity: 0.35; } 50% { opacity: 1; } 70% { opacity: 0.6; } }
+}

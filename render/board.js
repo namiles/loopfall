@@ -7,7 +7,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const XLINK = 'http://www.w3.org/1999/xlink';
 const UNIT = 190;
 // Illustrated view: wider spacing, sprites scaled from their 1× sizes, gates on the island rim.
-const ILL = { unit: 250, ySquash: 0.62, padX: 100, padY: 95, island: 0.86, gate: 0.68, beacon: 1.05, rimX: 62, rimY: 30, bridgeH: 22, labelR: 72 };
+const ILL = { unit: 250, ySquash: 0.62, padX: 100, padY: 95, island: 1.2, gate: 0.78, beacon: 1.3, rimX: 85, rimY: 41, bridgeH: 22, labelR: 72 };
 const ROLE_SPRITE = { root: 'gatehouse-lantern', designated: 'gatehouse-pennant', blocked: 'gatehouse-portcullis' };
 const SHAPES = ['round', 'long', 'craggy'];
 const PAD = 130;
@@ -196,7 +196,8 @@ export function renderBoard(opts) {
     const px = -uy * flip;
     const py = ux * flip;
     const group = groups.get(pairKey(l));
-    const offset = (group.indexOf(l.id) - (group.length - 1) / 2) * 34;
+    // Twin bridges between the same two islands sit far enough apart that each gate is easy to click.
+    const offset = (group.indexOf(l.id) - (group.length - 1) / 2) * (art ? 156 : 56);
     const ox = px * offset;
     const oy = py * offset;
     const fallen = opts.fallen?.links.has(l.id);
@@ -229,7 +230,12 @@ export function renderBoard(opts) {
       const rope = el('g', { transform: `translate(${EA.x} ${EA.y}) rotate(${angle})`, class: 'rope' });
       rope.append(el('rect', { x: 0, y: -ILL.bridgeH / 2, width: blen, height: ILL.bridgeH, fill: `url(#plank-${state})` }));
       g.append(rope);
-      if (storm.has(l.id)) g.append(el('line', { x1: EA.x, y1: EA.y, x2: EB.x, y2: EB.y, class: 'storm-line' }));
+      if (storm.has(l.id)) {
+        g.append(el('line', { x1: EA.x, y1: EA.y, x2: EB.x, y2: EB.y, class: 'storm-line' }));
+        // A7 lightning arc at the bridge's middle (the word "Storm" carries the meaning).
+        const sz = art ? 30 : 22;
+        g.append(el('image', { href: './assets/icons/storm-arc.svg', x: (EA.x + EB.x) / 2 - sz * 0.375, y: (EA.y + EB.y) / 2 - sz / 2, width: sz * 0.75, height: sz, class: 'storm-arc', 'aria-hidden': 'true' }));
+      }
       g.dataset.a = ka;
       g.dataset.b = kb;
       g.dataset.from = `${EA.x},${EA.y}`;
@@ -306,7 +312,7 @@ export function renderBoard(opts) {
       'aria-label': `${b.name}, priority ${b.priority}, MAC ${b.mac}${crowned ? ', crowned root' : ''}${fallen ? ', fallen' : ''}${dark.has(b.id) ? ', unreachable' : ''}${isWrong ? ', marked wrong' : ''}`,
     });
     if (art) {
-      const img = sprite(art, `island-${islandShape(b.id)}-large${fallen || dark.has(b.id) ? '-dim' : ''}`, P.x, P.y, ILL.island, { class: 'island-sprite', style: `animation-delay: -${(b.mac.charCodeAt(16) % 4) * 0.9}s` });
+      const img = sprite(art, `island-${islandShape(b.id)}-large${fallen || dark.has(b.id) ? '-dim' : ''}`, P.x, P.y, ILL.island, { class: 'island-sprite', style: `animation-delay: -${(((typeof performance !== 'undefined' ? performance.now() : 0) / 1000 + (b.mac.charCodeAt(16) % 4) * 0.9) % 7.2).toFixed(2)}s` });
       if (img) island.append(img);
       island.append(el('ellipse', { cx: P.x, cy: P.y + 6, rx: ILL.rimX + 8, ry: ILL.rimY + 30, class: 'island-body' }));
       if (isWrong) island.append(el('ellipse', { cx: P.x, cy: P.y, rx: ILL.rimX + 14, ry: ILL.rimY + 12, class: 'wrong-ring' }));
@@ -331,7 +337,7 @@ export function renderBoard(opts) {
     // Values go above or below (never beside: that widens the viewBox and shrinks the whole map).
     const valuesAbove = away.y > 0.3;
     let vx = P.x;
-    let vy = valuesAbove ? P.y - (art ? 62 : R + 26) - (crowned && !art ? 28 : 0) : P.y + (art ? 92 : R + 16);
+    let vy = valuesAbove ? P.y - (art ? 62 : R + 26) - (crowned ? 28 : 0) : P.y + (art ? 92 : R + 16);
     let anchor = 'middle';
     if (Math.abs(away.x) > Math.abs(away.y) * 1.2) {
       // Links leave sideways: values sit below the island, shifted away from them.
@@ -413,9 +419,32 @@ export function renderBoard(opts) {
           const h = Math.min(p.y + p.h, b.y + b.h) - Math.max(p.y, b.y);
           return sum + (w > 0 && h > 0 ? w * h : 0);
         }, 0) + segs.filter((sg) => crossesBox(sg, boxOf(M, lines, ...c))).length * 1e6;
-        const spot = tries.find((c) => area(c) === 0) ?? tries.reduce((best, c) => (area(c) < area(best) ? c : best));
-        placed.push(boxOf(M, lines, ...spot));
-        growBox(boxOf(M, lines, ...spot));
+        // A thin leader from the gate to its label, so labels that slid along a bridge still point home.
+        const gx0 = gt.x;
+        const gy0 = art ? gt.y - 22 : gt.y;
+        const r = art ? 20 : 16; // clear of the gatehouse or gate marker
+        const leaderFor = (box) => {
+          const nx = Math.max(box.x, Math.min(gx0, box.x + box.w));
+          const ny = Math.max(box.y, Math.min(gy0, box.y + box.h));
+          const gap = Math.hypot(nx - gx0, ny - gy0);
+          if (gap <= r + 8) return null;
+          const k = r / gap;
+          return { x1: gx0 + (nx - gx0) * k, y1: gy0 + (ny - gy0) * k, x2: nx, y2: ny, half: 1 };
+        };
+        const leaderHits = (c) => {
+          const ld = leaderFor(boxOf(M, lines, ...c));
+          return ld ? placed.filter((p) => crossesBox({ ...ld, x2: ld.x1 + (ld.x2 - ld.x1) * 0.9, y2: ld.y1 + (ld.y2 - ld.y1) * 0.9 }, p)).length : 0;
+        };
+        const score = (c) => area(c) + leaderHits(c) * 1e5;
+        const spot = tries.find((c) => score(c) === 0) ?? tries.reduce((best, c) => (score(c) < score(best) ? c : best));
+        const box = boxOf(M, lines, ...spot);
+        placed.push(box);
+        growBox(box);
+        const ld = leaderFor(box);
+        if (ld) {
+          segs.push({ ...ld, half: 2 }); // later labels keep clear of this leader
+          islandLayer.append(el('line', { x1: ld.x1, y1: ld.y1, x2: ld.x2, y2: ld.y2, class: 'leader', 'aria-hidden': 'true' }));
+        }
         islandLayer.append(block(M, lines, ...spot, cls));
       }
     } });

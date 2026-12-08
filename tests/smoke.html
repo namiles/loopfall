@@ -88,6 +88,17 @@
         }
         return false;
       };
+      // Leaders (gate → label) must not cross any label; the last 15% reaches the leader's own label.
+      for (const ln of svg.querySelectorAll('.leader')) {
+        const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map((a) => ln[a].baseVal.value);
+        for (const { t, b } of boxes) {
+          for (let k = 0; k <= 0.85; k += 0.05) {
+            const x = x1 + (x2 - x1) * k;
+            const y = y1 + (y2 - y1) * k;
+            if (x > b.x && x < b.x + b.width && y > b.y && y < b.y + b.height) { out.push(`leader crosses "${t}"`); break; }
+          }
+        }
+      }
       boxes.forEach(({ t, b }, i) => {
         for (const s of bridges) if (crosses(b, s)) out.push(`"${t}" on bridge ${s.id}`);
         if (b.x < vb.x || b.y < vb.y || b.x + b.width > vb.x + vb.width || b.y + b.height > vb.y + vb.height) out.push(`"${t}" clipped`);

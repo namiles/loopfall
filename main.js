@@ -264,7 +264,12 @@ function roundScreen() {
     h(
       'div',
       { class: `play ${ui.mapShown ? '' : 'map-hidden'}` },
-      ui.mapShown ? h('div', { class: `board-wrap ${session.view === 'illustrated' && art ? 'illustrated' : ''}` }, board) : null,
+      ui.mapShown ? h('div', {
+        class: `board-wrap ${session.view === 'illustrated' && art ? 'illustrated' : ''}`,
+        // The board is rebuilt on every change; a negative delay from a page-wide clock keeps the clouds
+        // where they were instead of jumping back to the start (drift period 160 s, style.css).
+        style: `animation-delay: -${((performance.now() / 1000) % 160).toFixed(2)}s`,
+      }, board) : null,
       h('div', { class: 'side' }, ledger, help),
     ),
     prefall ? null : P.feedbackPanel(fb),

@@ -5,263 +5,263 @@
     "beacon-idle": {
       "collection": "A2_beacon_idle",
       "file": "assets/sprites/beacon-idle.webp",
-      "width": 29,
-      "height": 60,
+      "width": 21,
+      "height": 55,
       "anchor": {
-        "x": 14.8,
-        "y": 51.2
+        "x": 10.8,
+        "y": 48.2
       }
     },
     "beacon-ignite": {
       "collection": "A2_beacon_ignite",
       "file": "assets/sprites/beacon-ignite.webp",
-      "width": 29,
-      "height": 60,
+      "width": 21,
+      "height": 55,
       "anchor": {
-        "x": 14.8,
-        "y": 51.2
+        "x": 10.8,
+        "y": 48.2
       }
     },
     "bird-flight": {
       "collection": "A6_bird-flight",
       "file": "assets/sprites/bird-flight.webp",
-      "width": 38,
-      "height": 38,
+      "width": 30,
+      "height": 32,
       "anchor": {
-        "x": 19.3,
-        "y": 21.4
+        "x": 17.3,
+        "y": 19.4
       },
       "frames": 6
     },
     "bird-perched": {
       "collection": "A6_bird_perched",
       "file": "assets/sprites/bird-perched.webp",
-      "width": 26,
-      "height": 23,
+      "width": 24,
+      "height": 15,
       "anchor": {
-        "x": 14.1,
-        "y": 11.7
+        "x": 13.1,
+        "y": 6.7
       }
     },
     "bridge-forwarding": {
       "collection": "A4_bridge_forwarding",
       "file": "assets/sprites/bridge-forwarding.webp",
       "width": 32,
-      "height": 29,
+      "height": 27,
       "anchor": {
         "x": 16.0,
-        "y": 14.5
+        "y": 13.5
       }
     },
     "bridge-idle": {
       "collection": "A4_bridge_idle",
       "file": "assets/sprites/bridge-idle.webp",
       "width": 32,
-      "height": 29,
+      "height": 27,
       "anchor": {
         "x": 16.0,
-        "y": 14.5
+        "y": 13.5
       }
     },
     "bridge-snapping": {
       "collection": "A4_bridge_snapping",
       "file": "assets/sprites/bridge-snapping.webp",
       "width": 32,
-      "height": 30,
+      "height": 29,
       "anchor": {
         "x": 16.0,
-        "y": 16.0
+        "y": 15.0
       }
     },
     "clouds-mid": {
       "collection": "A9_clouds_mid",
       "file": "assets/sprites/clouds-mid.webp",
       "width": 768,
-      "height": 61,
+      "height": 59,
       "anchor": {
         "x": 384.0,
-        "y": 88.6
+        "y": 87.6
       }
     },
     "clouds-near": {
       "collection": "A9_clouds_near",
       "file": "assets/sprites/clouds-near.webp",
       "width": 768,
-      "height": 41,
+      "height": 39,
       "anchor": {
         "x": 384.0,
-        "y": 41.0
+        "y": 40.0
       }
     },
     "crumble": {
       "collection": "A8_crumble",
       "file": "assets/sprites/crumble.webp",
-      "width": 157,
-      "height": 198,
+      "width": 110,
+      "height": 186,
       "anchor": {
-        "x": 79.5,
-        "y": 54.3
+        "x": 53.5,
+        "y": 47.3
       },
       "frames": 6
     },
     "gatehouse-lantern": {
       "collection": "A3_gatehouse_lantern",
       "file": "assets/sprites/gatehouse-lantern.webp",
-      "width": 52,
-      "height": 110,
+      "width": 50,
+      "height": 100,
       "anchor": {
-        "x": 26.2,
-        "y": 97.7
+        "x": 25.2,
+        "y": 88.7
       }
     },
     "gatehouse-neutral": {
       "collection": "A3_gatehouse_neutral",
       "file": "assets/sprites/gatehouse-neutral.webp",
-      "width": 52,
-      "height": 85,
+      "width": 50,
+      "height": 72,
       "anchor": {
-        "x": 26.2,
-        "y": 72.7
+        "x": 25.2,
+        "y": 60.7
       }
     },
     "gatehouse-pennant": {
       "collection": "A3_gatehouse_pennant",
       "file": "assets/sprites/gatehouse-pennant.webp",
-      "width": 62,
-      "height": 98,
+      "width": 60,
+      "height": 96,
       "anchor": {
-        "x": 26.2,
-        "y": 85.7
+        "x": 25.2,
+        "y": 84.7
       }
     },
     "gatehouse-portcullis": {
       "collection": "A3_gatehouse_portcullis",
       "file": "assets/sprites/gatehouse-portcullis.webp",
-      "width": 52,
-      "height": 85,
+      "width": 50,
+      "height": 72,
       "anchor": {
-        "x": 26.2,
-        "y": 72.7
+        "x": 25.2,
+        "y": 60.7
       }
     },
     "island-craggy-large": {
       "collection": "A1_island_craggy_large",
       "file": "assets/sprites/island-craggy-large.webp",
-      "width": 148,
-      "height": 145,
+      "width": 104,
+      "height": 110,
       "anchor": {
-        "x": 74.2,
-        "y": 53.6
+        "x": 50.2,
+        "y": 46.6
       }
     },
     "island-craggy-large-dim": {
       "collection": "A1_island_craggy_large_dim",
       "file": "assets/sprites/island-craggy-large-dim.webp",
-      "width": 148,
-      "height": 145,
+      "width": 104,
+      "height": 110,
       "anchor": {
-        "x": 74.2,
-        "y": 53.6
+        "x": 50.2,
+        "y": 46.6
       }
     },
     "island-craggy-small": {
       "collection": "A1_island_craggy_small",
       "file": "assets/sprites/island-craggy-small.webp",
-      "width": 117,
-      "height": 116,
+      "width": 82,
+      "height": 87,
       "anchor": {
-        "x": 58.6,
-        "y": 42.8
+        "x": 39.6,
+        "y": 36.8
       }
     },
     "island-craggy-small-dim": {
       "collection": "A1_island_craggy_small_dim",
       "file": "assets/sprites/island-craggy-small-dim.webp",
-      "width": 117,
-      "height": 116,
+      "width": 82,
+      "height": 87,
       "anchor": {
-        "x": 58.6,
-        "y": 42.8
+        "x": 39.6,
+        "y": 36.8
       }
     },
     "island-long-large": {
       "collection": "A1_island_long_large",
       "file": "assets/sprites/island-long-large.webp",
-      "width": 155,
-      "height": 150,
+      "width": 111,
+      "height": 113,
       "anchor": {
-        "x": 77.7,
-        "y": 54.8
+        "x": 56.7,
+        "y": 47.8
       }
     },
     "island-long-large-dim": {
       "collection": "A1_island_long_large_dim",
       "file": "assets/sprites/island-long-large-dim.webp",
-      "width": 155,
-      "height": 150,
+      "width": 111,
+      "height": 113,
       "anchor": {
-        "x": 77.7,
-        "y": 54.8
+        "x": 56.7,
+        "y": 47.8
       }
     },
     "island-long-small": {
       "collection": "A1_island_long_small",
       "file": "assets/sprites/island-long-small.webp",
-      "width": 123,
-      "height": 119,
+      "width": 87,
+      "height": 89,
       "anchor": {
-        "x": 61.5,
-        "y": 43.6
+        "x": 44.5,
+        "y": 37.6
       }
     },
     "island-long-small-dim": {
       "collection": "A1_island_long_small_dim",
       "file": "assets/sprites/island-long-small-dim.webp",
-      "width": 123,
-      "height": 119,
+      "width": 87,
+      "height": 89,
       "anchor": {
-        "x": 61.5,
-        "y": 43.6
+        "x": 44.5,
+        "y": 37.6
       }
     },
     "island-round-large": {
       "collection": "A1_island_round_large",
       "file": "assets/sprites/island-round-large.webp",
-      "width": 152,
-      "height": 148,
+      "width": 107,
+      "height": 110,
       "anchor": {
-        "x": 74.7,
-        "y": 54.4
+        "x": 53.7,
+        "y": 46.4
       }
     },
     "island-round-large-dim": {
       "collection": "A1_island_round_large_dim",
       "file": "assets/sprites/island-round-large-dim.webp",
-      "width": 152,
-      "height": 148,
+      "width": 107,
+      "height": 110,
       "anchor": {
-        "x": 74.7,
-        "y": 54.4
+        "x": 53.7,
+        "y": 46.4
       }
     },
     "island-round-small": {
       "collection": "A1_island_round_small",
       "file": "assets/sprites/island-round-small.webp",
-      "width": 121,
-      "height": 118,
+      "width": 84,
+      "height": 88,
       "anchor": {
-        "x": 59.3,
-        "y": 43.3
+        "x": 42.3,
+        "y": 37.3
       }
     },
     "island-round-small-dim": {
       "collection": "A1_island_round_small_dim",
       "file": "assets/sprites/island-round-small-dim.webp",
-      "width": 121,
-      "height": 118,
+      "width": 84,
+      "height": 88,
       "anchor": {
-        "x": 59.3,
-        "y": 43.3
+        "x": 42.3,
+        "y": 37.3
       }
     }
   }

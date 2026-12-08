@@ -52,16 +52,16 @@
     {
       "id": "beacon-idle",
       "file": "assets/sprites/beacon-idle.webp",
-      "bytes": 2480,
+      "bytes": 2452,
       "runtime": true,
       "concept": "A2 root beacon and crown = root bridge (idle)",
       "anchor": {
-        "x": 14.8,
-        "y": 51.2
+        "x": 10.8,
+        "y": 48.2
       },
       "size": {
-        "width": 29,
-        "height": 60
+        "width": 21,
+        "height": 55
       },
       "alt": "Gold beacon crystal on a stone plinth beneath a floating crown",
       "licence": "original",
@@ -79,16 +79,16 @@
     {
       "id": "beacon-ignite",
       "file": "assets/sprites/beacon-ignite.webp",
-      "bytes": 2398,
+      "bytes": 2340,
       "runtime": true,
       "concept": "A2 root beacon and crown = root bridge (crowning)",
       "anchor": {
-        "x": 14.8,
-        "y": 51.2
+        "x": 10.8,
+        "y": 48.2
       },
       "size": {
-        "width": 29,
-        "height": 60
+        "width": 21,
+        "height": 55
       },
       "alt": "Glowing gold beacon crystal beneath a floating crown",
       "licence": "original",
@@ -106,16 +106,16 @@
     {
       "id": "bridge-forwarding",
       "file": "assets/sprites/bridge-forwarding.webp",
-      "bytes": 1648,
+      "bytes": 1634,
       "runtime": true,
       "concept": "A4 rope bridge = link, forwarding",
       "anchor": {
         "x": 16.0,
-        "y": 14.5
+        "y": 13.5
       },
       "size": {
         "width": 32,
-        "height": 29
+        "height": 27
       },
       "alt": "Tile of wooden planks with glowing ropes",
       "licence": "original",
@@ -133,16 +133,16 @@
     {
       "id": "bridge-idle",
       "file": "assets/sprites/bridge-idle.webp",
-      "bytes": 1594,
+      "bytes": 1560,
       "runtime": true,
       "concept": "A4 rope bridge = link, no tree yet",
       "anchor": {
         "x": 16.0,
-        "y": 14.5
+        "y": 13.5
       },
       "size": {
         "width": 32,
-        "height": 29
+        "height": 27
       },
       "alt": "Tile of greyed wooden planks with ropes",
       "licence": "original",
@@ -160,16 +160,16 @@
     {
       "id": "bridge-snapping",
       "file": "assets/sprites/bridge-snapping.webp",
-      "bytes": 1830,
+      "bytes": 1878,
       "runtime": true,
       "concept": "A4 rope bridge = link, failed",
       "anchor": {
         "x": 16.0,
-        "y": 16.0
+        "y": 15.0
       },
       "size": {
         "width": 32,
-        "height": 30
+        "height": 29
       },
       "alt": "Tile of wooden planks with a broken plank and a sagging rope",
       "licence": "original",
@@ -187,16 +187,16 @@
     {
       "id": "gatehouse-lantern",
       "file": "assets/sprites/gatehouse-lantern.webp",
-      "bytes": 2944,
+      "bytes": 2934,
       "runtime": true,
       "concept": "A3 gatehouse with amber lantern = root port (the way home)",
       "anchor": {
-        "x": 26.2,
-        "y": 97.7
+        "x": 25.2,
+        "y": 88.7
       },
       "size": {
-        "width": 52,
-        "height": 110
+        "width": 50,
+        "height": 100
       },
       "alt": "Stone gatehouse with an amber lantern hanging toward its bridge",
       "licence": "original",
@@ -214,16 +214,16 @@
     {
       "id": "gatehouse-neutral",
       "file": "assets/sprites/gatehouse-neutral.webp",
-      "bytes": 1984,
+      "bytes": 1966,
       "runtime": true,
       "concept": "A3 gatehouse = port, no role set",
       "anchor": {
-        "x": 26.2,
-        "y": 72.7
+        "x": 25.2,
+        "y": 60.7
       },
       "size": {
-        "width": 52,
-        "height": 85
+        "width": 50,
+        "height": 72
       },
       "alt": "Stone gatehouse with an open dark doorway",
       "licence": "original",
@@ -241,16 +241,16 @@
     {
       "id": "gatehouse-pennant",
       "file": "assets/sprites/gatehouse-pennant.webp",
-      "bytes": 3114,
+      "bytes": 3116,
       "runtime": true,
       "concept": "A3 gatehouse with teal pennant = designated port",
       "anchor": {
-        "x": 26.2,
-        "y": 85.7
+        "x": 25.2,
+        "y": 84.7
       },
       "size": {
-        "width": 62,
-        "height": 98
+        "width": 60,
+        "height": 96
       },
       "alt": "Stone gatehouse with a teal pennant flying from its roof",
       "licence": "original",
@@ -268,16 +268,16 @@
     {
       "id": "gatehouse-portcullis",
       "file": "assets/sprites/gatehouse-portcullis.webp",
-      "bytes": 2404,
+      "bytes": 2366,
       "runtime": true,
       "concept": "A3 gatehouse with portcullis down = blocked (alternate) port",
       "anchor": {
-        "x": 26.2,
-        "y": 72.7
+        "x": 25.2,
+        "y": 60.7
       },
       "size": {
-        "width": 52,
-        "height": 85
+        "width": 50,
+        "height": 72
       },
       "alt": "Stone gatehouse with its slate portcullis lowered",
       "licence": "original",
@@ -295,16 +295,16 @@
     {
       "id": "island-craggy-large",
       "file": "assets/sprites/island-craggy-large.webp",
-      "bytes": 4886,
+      "bytes": 4686,
       "runtime": true,
       "concept": "A1 floating island = switch (bridge)",
       "anchor": {
-        "x": 74.2,
-        "y": 53.6
+        "x": 50.2,
+        "y": 46.6
       },
       "size": {
-        "width": 148,
-        "height": 145
+        "width": 104,
+        "height": 110
       },
       "alt": "Floating island of warm stone with a moss top and two small trees, craggy shape, large",
       "licence": "original",
@@ -322,16 +322,16 @@
     {
       "id": "island-craggy-large-dim",
       "file": "assets/sprites/island-craggy-large-dim.webp",
-      "bytes": 4282,
+      "bytes": 4180,
       "runtime": true,
       "concept": "A1 floating island = switch (bridge) (dimmed: unreachable)",
       "anchor": {
-        "x": 74.2,
-        "y": 53.6
+        "x": 50.2,
+        "y": 46.6
       },
       "size": {
-        "width": 148,
-        "height": 145
+        "width": 104,
+        "height": 110
       },
       "alt": "Floating island of warm stone with a moss top and two small trees, craggy shape, large, greyed out",
       "licence": "original",
@@ -349,16 +349,16 @@
     {
       "id": "island-craggy-small",
       "file": "assets/sprites/island-craggy-small.webp",
-      "bytes": 3886,
+      "bytes": 3858,
       "runtime": true,
       "concept": "A1 floating island = switch (bridge)",
       "anchor": {
-        "x": 58.6,
-        "y": 42.8
+        "x": 39.6,
+        "y": 36.8
       },
       "size": {
-        "width": 117,
-        "height": 116
+        "width": 82,
+        "height": 87
       },
       "alt": "Floating island of warm stone with a moss top and two small trees, craggy shape, small",
       "licence": "original",
@@ -376,16 +376,16 @@
     {
       "id": "island-craggy-small-dim",
       "file": "assets/sprites/island-craggy-small-dim.webp",
-      "bytes": 3462,
+      "bytes": 3552,
       "runtime": true,
       "concept": "A1 floating island = switch (bridge) (dimmed: unreachable)",
       "anchor": {
-        "x": 58.6,
-        "y": 42.8
+        "x": 39.6,
+        "y": 36.8
       },
       "size": {
-        "width": 117,
-        "height": 116
+        "width": 82,
+        "height": 87
       },
       "alt": "Floating island of warm stone with a moss top and two small trees, craggy shape, small, greyed out",
       "licence": "original",
@@ -403,16 +403,16 @@
     {
       "id": "island-long-large",
       "file": "assets/sprites/island-long-large.webp",
-      "bytes": 5348,
+      "bytes": 5236,
       "runtime": true,
       "concept": "A1 floating island = switch (bridge)",
       "anchor": {
-        "x": 77.7,
-        "y": 54.8
+        "x": 56.7,
+        "y": 47.8
       },
       "size": {
-        "width": 155,
-        "height": 150
+        "width": 111,
+        "height": 113
       },
       "alt": "Floating island of warm stone with a moss top and two small trees, long shape, large",
       "licence": "original",
@@ -430,16 +430,16 @@
     {
       "id": "island-long-large-dim",
       "file": "assets/sprites/island-long-large-dim.webp",
-      "bytes": 4734,
+      "bytes": 4636,
       "runtime": true,
       "concept": "A1 floating island = switch (bridge) (dimmed: unreachable)",
       "anchor": {
-        "x": 77.7,
-        "y": 54.8
+        "x": 56.7,
+        "y": 47.8
       },
       "size": {
-        "width": 155,
-        "height": 150
+        "width": 111,
+        "height": 113
       },
       "alt": "Floating island of warm stone with a moss top and two small trees, long shape, large, greyed out",
       "licence": "original",
@@ -457,16 +457,16 @@
     {
       "id": "island-long-small",
       "file": "assets/sprites/island-long-small.webp",
-      "bytes": 4252,
+      "bytes": 4224,
       "runtime": true,
       "concept": "A1 floating island = switch (bridge)",
       "anchor": {
-        "x": 61.5,
-        "y": 43.6
+        "x": 44.5,
+        "y": 37.6
       },
       "size": {
-        "width": 123,
-        "height": 119
+        "width": 87,
+        "height": 89
       },
       "alt": "Floating island of warm stone with a moss top and two small trees, long shape, small",
       "licence": "original",
@@ -484,16 +484,16 @@
     {
       "id": "island-long-small-dim",
       "file": "assets/sprites/island-long-small-dim.webp",
-      "bytes": 3750,
+      "bytes": 3772,
       "runtime": true,
       "concept": "A1 floating island = switch (bridge) (dimmed: unreachable)",
       "anchor": {
-        "x": 61.5,
-        "y": 43.6
+        "x": 44.5,
+        "y": 37.6
       },
       "size": {
-        "width": 123,
-        "height": 119
+        "width": 87,
+        "height": 89
       },
       "alt": "Floating island of warm stone with a moss top and two small trees, long shape, small, greyed out",
       "licence": "original",
@@ -511,16 +511,16 @@
     {
       "id": "island-round-large",
       "file": "assets/sprites/island-round-large.webp",
-      "bytes": 4978,
+      "bytes": 4834,
       "runtime": true,
       "concept": "A1 floating island = switch (bridge)",
       "anchor": {
-        "x": 74.7,
-        "y": 54.4
+        "x": 53.7,
+        "y": 46.4
       },
       "size": {
-        "width": 152,
-        "height": 148
+        "width": 107,
+        "height": 110
       },
       "alt": "Floating island of warm stone with a moss top and two small trees, round shape, large",
       "licence": "original",
@@ -538,16 +538,16 @@
     {
       "id": "island-round-large-dim",
       "file": "assets/sprites/island-round-large-dim.webp",
-      "bytes": 4362,
+      "bytes": 4316,
       "runtime": true,
       "concept": "A1 floating island = switch (bridge) (dimmed: unreachable)",
       "anchor": {
-        "x": 74.7,
-        "y": 54.4
+        "x": 53.7,
+        "y": 46.4
       },
       "size": {
-        "width": 152,
-        "height": 148
+        "width": 107,
+        "height": 110
       },
       "alt": "Floating island of warm stone with a moss top and two small trees, round shape, large, greyed out",
       "licence": "original",
@@ -565,16 +565,16 @@
     {
       "id": "island-round-small",
       "file": "assets/sprites/island-round-small.webp",
-      "bytes": 3910,
+      "bytes": 3878,
       "runtime": true,
       "concept": "A1 floating island = switch (bridge)",
       "anchor": {
-        "x": 59.3,
-        "y": 43.3
+        "x": 42.3,
+        "y": 37.3
       },
       "size": {
-        "width": 121,
-        "height": 118
+        "width": 84,
+        "height": 88
       },
       "alt": "Floating island of warm stone with a moss top and two small trees, round shape, small",
       "licence": "original",
@@ -592,16 +592,16 @@
     {
       "id": "island-round-small-dim",
       "file": "assets/sprites/island-round-small-dim.webp",
-      "bytes": 3492,
+      "bytes": 3490,
       "runtime": true,
       "concept": "A1 floating island = switch (bridge) (dimmed: unreachable)",
       "anchor": {
-        "x": 59.3,
-        "y": 43.3
+        "x": 42.3,
+        "y": 37.3
       },
       "size": {
-        "width": 121,
-        "height": 118
+        "width": 84,
+        "height": 88
       },
       "alt": "Floating island of warm stone with a moss top and two small trees, round shape, small, greyed out",
       "licence": "original",
@@ -619,16 +619,16 @@
     {
       "id": "bird-flight",
       "file": "assets/sprites/bird-flight.webp",
-      "bytes": 5240,
+      "bytes": 5246,
       "runtime": true,
       "concept": "A6 messenger bird = BPDU (flight cycle sheet)",
       "anchor": {
-        "x": 19.3,
-        "y": 21.4
+        "x": 17.3,
+        "y": 19.4
       },
       "size": {
-        "width": 38,
-        "height": 38
+        "width": 30,
+        "height": 32
       },
       "frames": 6,
       "alt": "Six-frame flight cycle of a small white messenger bird with blue wing tips",
@@ -647,16 +647,16 @@
     {
       "id": "bird-perched",
       "file": "assets/sprites/bird-perched.webp",
-      "bytes": 1338,
+      "bytes": 1388,
       "runtime": true,
       "concept": "A6 messenger bird = BPDU still heard at a blocked port",
       "anchor": {
-        "x": 14.1,
-        "y": 11.7
+        "x": 13.1,
+        "y": 6.7
       },
       "size": {
-        "width": 26,
-        "height": 23
+        "width": 24,
+        "height": 15
       },
       "alt": "Small white messenger bird perched with folded wings",
       "licence": "original",
@@ -674,16 +674,16 @@
     {
       "id": "clouds-mid",
       "file": "assets/sprites/clouds-mid.webp",
-      "bytes": 15124,
+      "bytes": 15418,
       "runtime": true,
       "concept": "A9 sky backdrop, mid cloud layer (tiles horizontally)",
       "anchor": {
         "x": 384.0,
-        "y": 88.6
+        "y": 87.6
       },
       "size": {
         "width": 768,
-        "height": 61
+        "height": 59
       },
       "alt": "Band of soft lilac low-poly clouds",
       "licence": "original",
@@ -701,16 +701,16 @@
     {
       "id": "clouds-near",
       "file": "assets/sprites/clouds-near.webp",
-      "bytes": 5498,
+      "bytes": 5320,
       "runtime": true,
       "concept": "A9 sky backdrop, near wisp layer (tiles horizontally)",
       "anchor": {
         "x": 384.0,
-        "y": 41.0
+        "y": 40.0
       },
       "size": {
         "width": 768,
-        "height": 41
+        "height": 39
       },
       "alt": "Thin white low-poly cloud wisps",
       "licence": "original",
@@ -728,16 +728,16 @@
     {
       "id": "crumble",
       "file": "assets/sprites/crumble.webp",
-      "bytes": 28966,
+      "bytes": 27988,
       "runtime": true,
       "concept": "A8 island fall = bridge (switch) failure, Level 4",
       "anchor": {
-        "x": 79.5,
-        "y": 54.3
+        "x": 53.5,
+        "y": 47.3
       },
       "size": {
-        "width": 157,
-        "height": 198
+        "width": 110,
+        "height": 186
       },
       "frames": 6,
       "alt": "Six-frame sequence of a floating island breaking apart and falling",
@@ -749,6 +749,366 @@
         "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
         "script": "assets/src/build_scene.py + assets/src/render.py",
         "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "icon-crown",
+      "file": "assets/icons/icon-crown.svg",
+      "bytes": 203,
+      "runtime": true,
+      "concept": "A12 icon: crown (root island, Ledger)",
+      "anchor": null,
+      "alt": "Crown",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/icon-crown.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "icon-lantern",
+      "file": "assets/icons/icon-lantern.svg",
+      "bytes": 208,
+      "runtime": true,
+      "concept": "A12 icon: lantern (root port, Ledger)",
+      "anchor": null,
+      "alt": "Lantern",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/icon-lantern.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "icon-pennant",
+      "file": "assets/icons/icon-pennant.svg",
+      "bytes": 172,
+      "runtime": true,
+      "concept": "A12 icon: pennant (Designated port, Ledger)",
+      "anchor": null,
+      "alt": "Pennant",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/icon-pennant.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "icon-portcullis",
+      "file": "assets/icons/icon-portcullis.svg",
+      "bytes": 321,
+      "runtime": true,
+      "concept": "A12 icon: portcullis (Blocked port, Ledger)",
+      "anchor": null,
+      "alt": "Portcullis",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/icon-portcullis.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "icon-ear",
+      "file": "assets/icons/icon-ear.svg",
+      "bytes": 334,
+      "runtime": true,
+      "concept": "A12 icon: ear (a blocked port still hears BPDUs)",
+      "anchor": null,
+      "alt": "Ear",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/icon-ear.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "icon-hint",
+      "file": "assets/icons/icon-hint.svg",
+      "bytes": 260,
+      "runtime": true,
+      "concept": "A12 icon: hint (Hint button)",
+      "anchor": null,
+      "alt": "Light bulb",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/icon-hint.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "icon-restart",
+      "file": "assets/icons/icon-restart.svg",
+      "bytes": 230,
+      "runtime": true,
+      "concept": "A12 icon: restart (Restart button)",
+      "anchor": null,
+      "alt": "Circular arrow",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/icon-restart.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "icon-speed-10m",
+      "file": "assets/icons/icon-speed-10m.svg",
+      "bytes": 188,
+      "runtime": true,
+      "concept": "A5 speed plaque: 10 Mb/s (one bar; the number is live text)",
+      "anchor": null,
+      "alt": "One signal bar",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/icon-speed-10m.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "icon-speed-100m",
+      "file": "assets/icons/icon-speed-100m.svg",
+      "bytes": 238,
+      "runtime": true,
+      "concept": "A5 speed plaque: 100 Mb/s (two bars; the number is live text)",
+      "anchor": null,
+      "alt": "Two signal bars",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/icon-speed-100m.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "icon-speed-1g",
+      "file": "assets/icons/icon-speed-1g.svg",
+      "bytes": 289,
+      "runtime": true,
+      "concept": "A5 speed plaque: 1 Gb/s (three bars; the number is live text)",
+      "anchor": null,
+      "alt": "Three signal bars",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/icon-speed-1g.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "icon-speed-10g",
+      "file": "assets/icons/icon-speed-10g.svg",
+      "bytes": 340,
+      "runtime": true,
+      "concept": "A5 speed plaque: 10 Gb/s (four bars; the number is live text)",
+      "anchor": null,
+      "alt": "Four signal bars",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/icon-speed-10g.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "storm-arc",
+      "file": "assets/icons/storm-arc.svg",
+      "bytes": 213,
+      "runtime": true,
+      "concept": "A7 storm: lightning arc on loop bridges (flickers only when motion is allowed; static otherwise)",
+      "anchor": null,
+      "alt": "Lightning bolt",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/storm-arc.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "storm-segment",
+      "file": "assets/icons/storm-segment.svg",
+      "bytes": 286,
+      "runtime": false,
+      "concept": "A7 storm: cloud ring segment (made, not used by the board: the dashed storm line plays this part)",
+      "anchor": null,
+      "alt": "Storm cloud",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/storm-segment.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "logotype-compact",
+      "file": "assets/icons/logotype-compact.svg",
+      "bytes": 274,
+      "runtime": false,
+      "concept": "A11 logotype (compact): crown on island, no word",
+      "anchor": null,
+      "alt": "Loopfall",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/logotype-compact.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the StarterKit/SPEC.md art table and the spec.md art direction.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "favicon-32",
+      "file": "assets/icons/favicon-32.png",
+      "bytes": 777,
+      "runtime": true,
+      "concept": "A13 favicon, 32 px (from the A13 SVG favicon)",
+      "anchor": null,
+      "alt": "Loopfall icon: a crowned island",
+      "licence": "original",
+      "provenance": {
+        "tool": "Brave (Chromium) headless screenshot of assets/icons/favicon.svg",
+        "toolVersion": "158",
+        "source": "assets/icons/favicon.svg",
+        "prompt": "Rasterised at 32\u00d732 px with a transparent background by an AI coding assistant.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "favicon-180",
+      "file": "assets/icons/favicon-180.png",
+      "bytes": 4487,
+      "runtime": true,
+      "concept": "A13 favicon, 180 px (from the A13 SVG favicon)",
+      "anchor": null,
+      "alt": "Loopfall icon: a crowned island",
+      "licence": "original",
+      "provenance": {
+        "tool": "Brave (Chromium) headless screenshot of assets/icons/favicon.svg",
+        "toolVersion": "158",
+        "source": "assets/icons/favicon.svg",
+        "prompt": "Rasterised at 180\u00d7180 px with a transparent background by an AI coding assistant.",
+        "script": null,
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "screenshot",
+      "file": "docs/screenshot.webp",
+      "bytes": 29496,
+      "runtime": false,
+      "concept": "README screenshot (T074): Level 2 Round 2 solved, illustrated view, every label hidden (FR-039)",
+      "anchor": null,
+      "alt": "Loopfall's illustrated map: four floating islands, Ridge crowned as the root, joined by rope bridges with gatehouses, one gate closed",
+      "licence": "original",
+      "provenance": {
+        "tool": "Brave (Chromium) headless screenshot of assets/src/capture.html",
+        "toolVersion": "158",
+        "source": "assets/src/capture.html",
+        "prompt": "Captured by an AI coding assistant from the game's own board renderer and sprites (1200\u00d7720, WebP quality 85).",
+        "script": "assets/src/capture.html",
+        "date": "2026-12-08",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "arcade-card",
+      "file": "docs/arcade-card.webp",
+      "bytes": 53002,
+      "runtime": false,
+      "concept": "A14 Arcade card (T075): Level 4 Round 1 solved, illustrated view, every label hidden, with the logotype",
+      "anchor": null,
+      "alt": "Loopfall logotype over three floating islands joined by rope bridges, Aerie crowned as the root",
+      "licence": "original",
+      "provenance": {
+        "tool": "Brave (Chromium) headless screenshot of assets/src/capture.html",
+        "toolVersion": "158",
+        "source": "assets/src/capture.html",
+        "prompt": "Captured by an AI coding assistant from the game's own board renderer and sprites (1600\u00d7900, WebP quality 88).",
+        "script": "assets/src/capture.html",
+        "date": "2026-12-08",
         "author": "Claude Code (AI coding assistant)",
         "aiAssisted": true
       }

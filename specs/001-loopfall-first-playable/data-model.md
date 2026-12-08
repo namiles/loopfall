@@ -73,8 +73,8 @@ for document-level versus round-level errors; progress cannot pass a round with 
 `roles` {portKey → `root` | `designated` | `blocked`}, `trace` [TraceEntry].
 
 **TraceEntry**: `step` (`root` | `rootPort` | `designated`), `subject` (bridge or link ID),
-`candidates` (compared vectors with values), `deciding` (`bid` | `cost` | `senderBid` |
-`senderPid` | `localPid` | `pid`), `winner`.
+`candidates` (compared vectors with values), `deciding` (root: `priority` | `mac`; root port: `only` | `cost` | `senderBid` | `senderPid` |
+`localPid`; designated: `cost` | `bid` | `pid`), `winner`.
 
 ### Answer
 

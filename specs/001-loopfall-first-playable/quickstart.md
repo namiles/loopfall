@@ -23,8 +23,11 @@ Open http://127.0.0.1:8000. Opening `index.html` with `file://` is not supported
 ## Automated checks
 
 ```sh
-node --test tests/
+node --test 'tests/*.test.js'
 ```
+
+(Node 26 no longer accepts a bare directory argument, so the plan's `node --test tests/` fails
+with "Cannot find module"; the quoted glob works on Node 22 and later.)
 
 Expected: every test passes and the count is above zero. The browser runner at
 http://127.0.0.1:8000/tests/ shows the same totals and lists failed case IDs (asset tests show as

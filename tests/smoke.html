@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Loopfall UI smoke test</title>
+  <style>body { font-family: system-ui, sans-serif; margin: 1rem; } iframe { width: 1280px; height: 720px; border: 1px solid #999; } .fail { color: #b3261e; } .pass { color: #1b6e3a; }</style>
+</head>
+<body>
+  <h1>Loopfall UI smoke test</h1>
+  <p>Plays all eight rounds through the Ledger only (no map clicks), including one wrong answer, one invalid submission and a Restart. Serve the project over HTTP and open this page.</p>
+  <p id="summary" role="status">Running…</p>
+  <pre id="log"></pre>
+  <iframe id="game" src="../index.html" title="Loopfall under test"></iframe>
+  <script type="module">
+    import data from './fixtures/cases.json' with { type: 'json' };
+    const frame = document.getElementById('game');
+    const log = [];
+    const failures = [];
+    const check = (ok, what) => { log.push(`${ok ? 'ok  ' : 'FAIL'} ${what}`); if (!ok) failures.push(what); };
+    const tick = () => new Promise((r) => setTimeout(r, 30));
+    await new Promise((r) => frame.addEventListener('load', r, { once: true }));
+    const doc = () => frame.contentDocument;
+    const $ = (sel) => doc().querySelector(sel);
+    async function until(sel, ms = 3000) {
+      const t0 = performance.now();
+      while (!$(sel)) { if (performance.now() - t0 > ms) throw new Error(`timed out waiting for ${sel}`); await tick(); }
+      return $(sel);
+    }
+    const click = async (fid) => { (await until(`[data-fid="${fid}"]`)).click(); await tick(); };
+    const heading = () => $('#feedback-heading')?.textContent ?? '';
+    const answerOf = (id) => data.cases.find((c) => c.id === id).answer;
+
+    async function enter(answer) {
+      if (answer.root) {
+        const radio = $(`[data-fid="crown:${answer.root}"]`);
+        if (radio && !radio.disabled && !radio.checked) { radio.click(); await tick(); }
+      }
+      for (const [port, role] of Object.entries(answer.roles)) {
+        const sel = $(`[data-fid="role:${port}"]`);
+        if (!sel) { check(false, `no Ledger control for ${port}`); continue; }
+        sel.value = role ?? '';
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        await tick();
+      }
+    }
+
+    // T069/T070: art loads → illustrated view (islands ≥ 96 px, toggle both ways); art missing → schematic with a note.
+    async function checkViews() {
+      const t0 = performance.now();
+      while (performance.now() - t0 < 6000 && !$(".board.illustrated") && !/unavailable/i.test($('.toolbar-inner')?.textContent ?? '')) await tick();
+      if ($('.board.illustrated')) {
+        const widths = [...doc().querySelectorAll('.island-sprite')].map((n) => n.getBoundingClientRect().width);
+        check(widths.length > 0 && Math.min(...widths) >= 96, `illustrated view shown; smallest island ${Math.round(Math.min(...widths))} px (≥ 96)`);
+        check(!!$('.board.illustrated .gate-hit') && doc().querySelectorAll('.board.illustrated text').length > 5, 'illustrated view keeps hit areas and live-text labels');
+        await click('toggle-view');
+        check(!!$('.board.schematic') && doc().activeElement?.dataset.fid === 'toggle-view', 'toggle switches to the schematic view and keeps focus');
+        await click('toggle-view');
+        check(!!$('.board.illustrated'), 'toggle switches back to the illustrated view');
+      } else {
+        check(!!$('.board.schematic') && $('[data-fid="toggle-view"]').disabled, 'art unavailable: schematic view with the toggle disabled and a note');
+      }
+    }
+
+    let islandMin = Infinity;
+    // Every text label on the board stays inside it and clear of every other label.
+    function labelClashes() {
+      const svg = $('.board');
+      if (!svg) return [];
+      const vb = svg.viewBox.baseVal;
+      const boxes = [...svg.querySelectorAll('text')].map((t) => ({ t: t.textContent, b: t.getBBox() }));
+      const out = [];
+      const hit = (a, b) => a.x < b.x + b.width - 1 && b.x < a.x + a.width - 1 && a.y < b.y + b.height - 1 && b.y < a.y + a.height - 1;
+      // Bridges as segments: the illustrated rope (from/to, 22 wide) or the schematic line (6 wide).
+      const bridges = [...svg.querySelectorAll('.link')].map((g) => {
+        const line = g.querySelector('line:not(.storm-line)');
+        const [x1, y1] = g.dataset.from ? g.dataset.from.split(',').map(Number) : [line.x1.baseVal.value, line.y1.baseVal.value];
+        const [x2, y2] = g.dataset.to ? g.dataset.to.split(',').map(Number) : [line.x2.baseVal.value, line.y2.baseVal.value];
+        // Schematic lines run centre to centre beneath the island circles (r 40): test only the visible part.
+        const trim = g.dataset.from ? 0 : 40 / (Math.hypot(x2 - x1, y2 - y1) || 1);
+        return { x1: x1 + (x2 - x1) * trim, y1: y1 + (y2 - y1) * trim, x2: x2 - (x2 - x1) * trim, y2: y2 - (y2 - y1) * trim, half: g.dataset.from ? 10 : 2, id: g.dataset.link };
+      });
+      const crosses = (b, s) => {
+        // Sample the segment; a point inside the box (grown by the bridge's half-width) means overlap.
+        for (let k = 0; k <= 40; k++) {
+          const x = s.x1 + ((s.x2 - s.x1) * k) / 40;
+          const y = s.y1 + ((s.y2 - s.y1) * k) / 40;
+          if (x > b.x - s.half && x < b.x + b.width + s.half && y > b.y - s.half && y < b.y + b.height + s.half) return true;
+        }
+        return false;
+      };
+      boxes.forEach(({ t, b }, i) => {
+        for (const s of bridges) if (crosses(b, s)) out.push(`"${t}" on bridge ${s.id}`);
+        if (b.x < vb.x || b.y < vb.y || b.x + b.width > vb.x + vb.width || b.y + b.height > vb.y + vb.height) out.push(`"${t}" clipped`);
+        for (const o of boxes.slice(i + 1)) if (hit(b, o.b)) out.push(`"${t}" / "${o.t}"`);
+      });
+      return out;
+    }
+    const solve = {
+      'L1-R1': '1-1-correct', 'L1-R2': '1-2-boundary', 'L2-R1': '2-1-correct', 'L2-R2': '2-2-boundary',
+      'L3-R1': '3-1-correct', 'L3-R2': '3-2-boundary', 'L4-R1': '4-1-correct', 'L4-R2': '4-2-correct',
+    };
+    try {
+      await until('[data-fid="start"]', 15000); // first load with a cold cache can be slow
+      await click('start');
+      check(/Level 1/.test($('#screen-heading').textContent), 'Start opens the Level 1 briefing (AC1)');
+      check(/MAC/.test(doc().body.textContent) && /point-to-point/.test(doc().body.textContent), 'first briefing explains Bridge ID and the simplifications');
+      for (let level = 1; level <= 4; level++) {
+        await click('begin');
+        if (level === 1) await checkViews();
+        for (let round = 1; round <= 2; round++) {
+          const id = `L${level}-R${round}`;
+          if ($('[data-fid="skip-fall"]')) {
+            check(/Fallen/.test($('.board').textContent), `${id}: the pre-fall view marks what fell`);
+            await click('skip-fall');
+          }
+          check($('#screen-heading').textContent.includes(`Round ${round}`), `${id}: round screen shown`);
+          for (const n of doc().querySelectorAll('.board.illustrated .island-sprite')) islandMin = Math.min(islandMin, n.getBoundingClientRect().width);
+          { const c = labelClashes(); check(c.length === 0, `${id}: board labels clear of each other (${$('.board')?.classList.contains('illustrated') ? 'illustrated' : 'schematic'})${c.length ? ': ' + c.join('; ') : ''}`); }
+          if (id === 'L3-R1') {
+            await click('submit');
+            check(/Almost ready/.test(heading()), 'L3-R1: an empty submission gives guidance (AC4)');
+            check(doc().activeElement?.id === 'feedback-heading', 'focus moves to the feedback heading after Submit');
+            await enter(answerOf('3-1-ac3'));
+            await click('submit');
+            check(/Not yet/.test(heading()), 'L3-R1: the AC3 mistake is graded incorrect');
+            check(/Only one end of a link blocks/.test($('.feedback').textContent), 'L3-R1: the AC3 misconception is explained');
+            check(doc().querySelectorAll('.board .wrong, tr.wrong').length > 0, 'L3-R1: wrong choices are marked');
+            check($('[data-fid="next"]').disabled, 'L3-R1: Next stays disabled after a wrong answer');
+            { const c = labelClashes(); check(c.length === 0, `L3-R1: wrong-answer board labels clear of each other${c.length ? ': ' + c.join('; ') : ''}`); }
+            await click('hint');
+            check(!!$('.help'), 'L3-R1: Hint opens the help panel');
+          }
+          await enter(answerOf(solve[id]));
+          const t0 = performance.now();
+          $('[data-fid="submit"]').click();
+          const ms = await (async () => { while (!/Correct|Not yet|Almost/.test(heading())) await new Promise((r) => setTimeout(r, 5)); return performance.now() - t0; })();
+          check(ms < 1000, `${id}: feedback shown ${Math.round(ms)} ms after Submit (SC-005: under 1 s)`);
+          await tick();
+          check(/Correct/.test(heading()), `${id}: graded Correct`);
+          if (id === 'L3-R1') check(/Bridge ID tie-break/.test($('.feedback').textContent), 'L3-R1: correct feedback names the Bridge ID tie-break (AC2)');
+          check(!!$('.board.lit'), `${id}: the tree is lit`);
+          { const c = labelClashes(); check(c.length === 0, `${id}: solved-board labels clear of each other${c.length ? ': ' + c.join('; ') : ''}`); }
+          await click('next');
+        }
+        if (level < 4) {
+          check(/complete/.test($('#screen-heading').textContent), `Level ${level} summary shown`);
+          await click('continue');
+        }
+      }
+      check(/session summary/.test($('#screen-heading').textContent), 'session summary shown after Level 4 (AC7)');
+      const rows = [...doc().querySelectorAll('.summary tbody tr')].map((r) => [...r.children].map((c) => c.textContent));
+      check(rows.length === 8 && rows.every((r) => r[1] === 'Yes'), 'all eight rounds completed');
+      if (islandMin < Infinity) check(islandMin >= 96, `illustrated islands ≥ 96 px in every round (smallest ${Math.round(islandMin)} px)`);
+      check(rows.find((r) => r[0].includes('Level 3, Round 1'))?.[2] === '2' && rows.find((r) => r[0].includes('Level 3, Round 1'))?.[3] === 'Yes', 'L3-R1 shows 2 valid attempts and assistance used (invalid submission not counted)');
+      await click('restart');
+      check($('#restart-dialog').open, 'Restart asks for confirmation');
+      $('#restart-cancel').click(); await tick();
+      check(/session summary/.test($('#screen-heading').textContent), 'Cancel keeps the session (AC8)');
+      await click('restart');
+      $('#restart-confirm').click(); await tick();
+      check(/Level 1/.test($('#screen-heading').textContent), 'Confirm returns to the first briefing (AC8)');
+    } catch (e) {
+      check(false, `stopped: ${e.message}`);
+    }
+    const s = document.getElementById('summary');
+    s.textContent = `${log.length} checks: ${log.length - failures.length} passed, ${failures.length} failed.`;
+    s.className = failures.length ? 'fail' : 'pass';
+    document.getElementById('log').textContent = log.join('\n');
+  </script>
+</body>
+</html>

@@ -33,7 +33,7 @@ plus an image converter for WebP (the version used is recorded in the manifest).
 
 **Storage**: none. Session state lives in memory; a reload starts a new session (FR-024).
 
-**Testing**: `node --test tests/` for the engine, content, state and assets. `tests/index.html`
+**Testing**: `node --test 'tests/*.test.js'` (a bare `tests/` fails on Node 26) for the engine, content, state and assets. `tests/index.html`
 runs the same modules in the browser. Both treat zero tests found as a failure. Manual checks
 (keyboard, narrow layout, reduced motion, assets blocked, review against sources) are recorded
 in `docs/verification.md`.

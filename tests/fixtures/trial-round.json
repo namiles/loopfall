@@ -1,0 +1,38 @@
+{
+  "about": "A fifth roles-phase topology not used in the game. Proves a round can be added by data alone (C6). Answers worked by hand.",
+  "round": {
+    "id": "TRIAL",
+    "title": "Trial square",
+    "topology": {
+      "bridges": [
+        { "id": "ember", "name": "Ember", "priority": 4096, "mac": "02:00:00:00:00:21", "pos": { "x": 0, "y": 0 }, "art": "island-1" },
+        { "id": "fjord", "name": "Fjord", "priority": 32768, "mac": "02:00:00:00:00:22", "pos": { "x": 2, "y": 0 }, "art": "island-2" },
+        { "id": "gale", "name": "Gale", "priority": 32768, "mac": "02:00:00:00:00:23", "pos": { "x": 0, "y": 2 }, "art": "island-3" },
+        { "id": "haven", "name": "Haven", "priority": 32768, "mac": "02:00:00:00:00:24", "pos": { "x": 2, "y": 2 }, "art": "island-1" }
+      ],
+      "links": [
+        { "id": "ef", "speed": "1G", "cost": 4, "a": { "bridge": "ember", "port": { "priority": 128, "number": 1 } }, "b": { "bridge": "fjord", "port": { "priority": 128, "number": 1 } } },
+        { "id": "eg", "speed": "1G", "cost": 4, "a": { "bridge": "ember", "port": { "priority": 128, "number": 2 } }, "b": { "bridge": "gale", "port": { "priority": 128, "number": 1 } } },
+        { "id": "fh", "speed": "1G", "cost": 4, "a": { "bridge": "fjord", "port": { "priority": 128, "number": 2 } }, "b": { "bridge": "haven", "port": { "priority": 128, "number": 1 } } },
+        { "id": "gh", "speed": "1G", "cost": 4, "a": { "bridge": "gale", "port": { "priority": 128, "number": 2 } }, "b": { "bridge": "haven", "port": { "priority": 128, "number": 2 } } }
+      ]
+    },
+    "failure": null,
+    "locked": { "root": "ember" },
+    "hints": ["Method: work out each island's root path cost first.", "Worked step: Haven ties at cost 8, so compare the senders' Bridge IDs."]
+  },
+  "correctAnswer": {
+    "root": "ember",
+    "roles": {
+      "ember:128.1": "designated", "ember:128.2": "designated", "fjord:128.1": "root", "gale:128.1": "root",
+      "fjord:128.2": "designated", "haven:128.1": "root", "gale:128.2": "designated", "haven:128.2": "blocked"
+    }
+  },
+  "wrongAnswer": {
+    "root": "ember",
+    "roles": {
+      "ember:128.1": "designated", "ember:128.2": "designated", "fjord:128.1": "root", "gale:128.1": "root",
+      "fjord:128.2": "designated", "haven:128.1": "blocked", "gale:128.2": "designated", "haven:128.2": "root"
+    }
+  }
+}

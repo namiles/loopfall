@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loopfall</title>
+  <meta name="description" content="A browser game for practising Spanning Tree Protocol elections.">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand"><img class="logo" src="./assets/icons/logotype.svg" alt="Loopfall" width="168" height="40"></h1>
+    <nav id="toolbar" class="toolbar" aria-label="View options"></nav>
+  </header>
+
+  <main id="app">
+    <p id="loading">Loading the archipelago…</p>
+  </main>
+
+  <div id="live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="restart-dialog" aria-labelledby="restart-title">
+    <form method="dialog">
+      <h2 id="restart-title">Restart the session?</h2>
+      <p>This clears every completed round, attempt and hint, and returns to the first briefing.</p>
+      <div class="dialog-actions">
+        <button id="restart-cancel" value="cancel">Cancel</button>
+        <button id="restart-confirm" class="danger" value="confirm">Restart</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><p>Loopfall needs JavaScript and must be served over HTTP (see README).</p></noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loopfall concept sheet (A15, not shipped)</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; color: #f4f1ff; background: linear-gradient(180deg, #23204a, #4b4486 40%, #c9c0ee); min-height: 100vh; padding: 1rem 2rem; }
+  h1 { font-family: Georgia, serif; margin: 0 0 .5rem; }
+  h2 { font-size: 1rem; margin: 1.25rem 0 .5rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-end; }
+  figure { margin: 0; text-align: center; }
+  figcaption { font-size: .75rem; opacity: .85; }
+  .half img { zoom: .5; }
+  .swatch { width: 3rem; height: 3rem; border-radius: 6px; border: 2px solid #fff3; }
+  .tile { height: 29px; width: 320px; background-repeat: repeat-x; background-size: 32px 29px; }
+</style>
+</head>
+<body>
+<h1>Loopfall concept sheet</h1>
+<p>Rendered from <code>assets/src/build_scene.py</code> and <code>render.py</code>. Shown at 1× (sprites are 2×).</p>
+<h2>Palette</h2>
+<div class="row" id="palette"></div>
+<h2>A3 gatehouse roles (1×, then 50% zoom)</h2>
+<div class="row" id="gates"></div>
+<div class="row half" id="gates-half"></div>
+<h2>A1 islands (normal, dimmed)</h2>
+<div class="row" id="islands"></div>
+<h2>A2 beacon · A4 bridge tiles</h2>
+<div class="row" id="misc"></div>
+<script type="module">
+  const meta = await (await fetch('../render-meta.json', { cache: 'no-store' })).json();
+  const fig = (name, w) => `<figure><img src="../../../${meta.sprites[name].file}?${Date.now()}" width="${w ?? meta.sprites[name].width}" alt=""><figcaption>${name}</figcaption></figure>`;
+  const gates = ['neutral', 'lantern', 'pennant', 'portcullis'].map((r) => `gatehouse-${r}`);
+  document.getElementById('gates').innerHTML = gates.map((g) => fig(g)).join('');
+  document.getElementById('gates-half').innerHTML = gates.map((g) => fig(g)).join('');
+  document.getElementById('islands').innerHTML = Object.keys(meta.sprites).filter((k) => k.startsWith('island')).map((k) => fig(k)).join('');
+  document.getElementById('misc').innerHTML = ['beacon-idle', 'beacon-ignite'].map((k) => fig(k)).join('') +
+    ['forwarding', 'idle', 'snapping'].map((s) => `<figure><div class="tile" style="background-image:url(../../../assets/sprites/bridge-${s}.webp?${Date.now()})"></div><figcaption>bridge-${s} (tiled)</figcaption></figure>`).join('');
+  const pal = { stone: '#9e8c75', moss: '#547a3d', gold: '#f2b32e', amber: '#ff7a0d', teal: '#008c80', slate: '#808fa3', storm: '#6a4c93', sky: '#23204a' };
+  document.getElementById('palette').innerHTML = Object.entries(pal).map(([k, v]) => `<figure><div class="swatch" style="background:${v}"></div><figcaption>${k}</figcaption></figure>`).join('');
+</script>
+</body>
+</html>

@@ -11,3 +11,13 @@ node_modules/
 __pycache__/
 *.pyc
 .venv/
+
+# Editor and OS files
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Blender backup saves
+*.blend1

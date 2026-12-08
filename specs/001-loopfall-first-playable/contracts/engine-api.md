@@ -53,7 +53,7 @@ Graded fields by phase: `root` (root only); `rootPorts` (one root port per non-r
 
 `first` is the earliest mismatch in election order. `reasonCode` is one of:
 `rootPriorityFirst`, `rootMacNumeric`, `rootPortCostNotHops`, `rootPortSenderBid`,
-`rootPortSenderPid`, `rootPortLocalPid`, `designatedByCost`, `designatedByBid`, `designatedByPid`,
+`rootPortSenderPid`, `rootPortLocalPid`, `rootPortOnly`, `designatedByCost`, `designatedByBid`, `designatedByPid`,
 `rootBridgeAllDesignated`, `oneEndBlocks`, `failureReelect`, `failureUnblock`, `failureNewRoot`.
 
 `consequences` is set for phases `roles` and `failure` only.

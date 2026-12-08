@@ -1,0 +1,1310 @@
+{
+  "about": "Hand-worked expected results from spec.md SC-001 (plus cases marked 'added'). Never computed by the engine. Reference texts are the SC-001 sentences with Markdown emphasis removed.",
+  "workedBy": "Implementation agent (Claude), by hand, 2026-12-07",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "rounds": {
+    "L1-R1": {
+      "phase": "root",
+      "failure": null,
+      "locked": {},
+      "topology": {
+        "bridges": [
+          {
+            "id": "aerie",
+            "name": "Aerie",
+            "priority": 61440,
+            "mac": "02:00:00:00:00:01"
+          },
+          {
+            "id": "cinder",
+            "name": "Cinder",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:05"
+          },
+          {
+            "id": "bastion",
+            "name": "Bastion",
+            "priority": 4096,
+            "mac": "02:00:00:00:00:09"
+          }
+        ],
+        "links": [
+          {
+            "id": "ac",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            },
+            "b": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "cb",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "L1-R2": {
+      "phase": "root",
+      "failure": null,
+      "locked": {},
+      "topology": {
+        "bridges": [
+          {
+            "id": "aerie",
+            "name": "Aerie",
+            "priority": 32768,
+            "mac": "02:00:00:00:1a:00"
+          },
+          {
+            "id": "bastion",
+            "name": "Bastion",
+            "priority": 32768,
+            "mac": "02:00:00:00:a0:00"
+          },
+          {
+            "id": "cinder",
+            "name": "Cinder",
+            "priority": 32768,
+            "mac": "02:00:00:00:0f:ff"
+          }
+        ],
+        "links": [
+          {
+            "id": "ab",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            },
+            "b": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "ac",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "bc",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    "L2-R1": {
+      "phase": "rootPorts",
+      "failure": null,
+      "locked": {
+        "root": "aerie"
+      },
+      "topology": {
+        "bridges": [
+          {
+            "id": "aerie",
+            "name": "Aerie",
+            "priority": 4096,
+            "mac": "02:00:00:00:00:0a"
+          },
+          {
+            "id": "bastion",
+            "name": "Bastion",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:0b"
+          },
+          {
+            "id": "cinder",
+            "name": "Cinder",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:0c"
+          }
+        ],
+        "links": [
+          {
+            "id": "ab",
+            "speed": "100M",
+            "cost": 19,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            },
+            "b": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "ac",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "bc",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    "L2-R2": {
+      "phase": "rootPorts",
+      "failure": null,
+      "locked": {
+        "root": "ridge"
+      },
+      "topology": {
+        "bridges": [
+          {
+            "id": "ridge",
+            "name": "Ridge",
+            "priority": 4096,
+            "mac": "02:00:00:00:00:0e"
+          },
+          {
+            "id": "bastion",
+            "name": "Bastion",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:0b"
+          },
+          {
+            "id": "cinder",
+            "name": "Cinder",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:0c"
+          },
+          {
+            "id": "drift",
+            "name": "Drift",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:0d"
+          }
+        ],
+        "links": [
+          {
+            "id": "rb",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "ridge",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            },
+            "b": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "rc",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "ridge",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "dc",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "drift",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            },
+            "b": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            }
+          },
+          {
+            "id": "db",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "drift",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    "L3-R1": {
+      "phase": "roles",
+      "failure": null,
+      "locked": {
+        "root": "aerie"
+      },
+      "topology": {
+        "bridges": [
+          {
+            "id": "aerie",
+            "name": "Aerie",
+            "priority": 4096,
+            "mac": "02:00:00:00:00:0a"
+          },
+          {
+            "id": "bastion",
+            "name": "Bastion",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:0b"
+          },
+          {
+            "id": "cinder",
+            "name": "Cinder",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:0c"
+          }
+        ],
+        "links": [
+          {
+            "id": "ab",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            },
+            "b": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "ac",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "bc",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    "L3-R2": {
+      "phase": "roles",
+      "failure": null,
+      "locked": {
+        "root": "aerie"
+      },
+      "topology": {
+        "bridges": [
+          {
+            "id": "aerie",
+            "name": "Aerie",
+            "priority": 4096,
+            "mac": "02:00:00:00:00:0a"
+          },
+          {
+            "id": "bastion",
+            "name": "Bastion",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:0b"
+          }
+        ],
+        "links": [
+          {
+            "id": "p1",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            },
+            "b": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            }
+          },
+          {
+            "id": "p2",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "L4-R1": {
+      "phase": "failure",
+      "failure": {
+        "links": [
+          "ac"
+        ]
+      },
+      "locked": {},
+      "topology": {
+        "bridges": [
+          {
+            "id": "aerie",
+            "name": "Aerie",
+            "priority": 4096,
+            "mac": "02:00:00:00:00:0a"
+          },
+          {
+            "id": "bastion",
+            "name": "Bastion",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:0b"
+          },
+          {
+            "id": "cinder",
+            "name": "Cinder",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:0c"
+          }
+        ],
+        "links": [
+          {
+            "id": "ab",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            },
+            "b": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "ac",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "bc",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    "L4-R2": {
+      "phase": "failure",
+      "failure": {
+        "bridges": [
+          "aerie"
+        ]
+      },
+      "locked": {},
+      "topology": {
+        "bridges": [
+          {
+            "id": "aerie",
+            "name": "Aerie",
+            "priority": 4096,
+            "mac": "02:00:00:00:00:0a"
+          },
+          {
+            "id": "bastion",
+            "name": "Bastion",
+            "priority": 8192,
+            "mac": "02:00:00:00:00:0b"
+          },
+          {
+            "id": "cinder",
+            "name": "Cinder",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:0c"
+          },
+          {
+            "id": "drift",
+            "name": "Drift",
+            "priority": 32768,
+            "mac": "02:00:00:00:00:0d"
+          }
+        ],
+        "links": [
+          {
+            "id": "ac",
+            "speed": "10G",
+            "cost": 2,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            },
+            "b": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "ad",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "aerie",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "drift",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "cb",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 1
+              }
+            }
+          },
+          {
+            "id": "db",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "drift",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            },
+            "b": {
+              "bridge": "bastion",
+              "port": {
+                "priority": 128,
+                "number": 2
+              }
+            }
+          },
+          {
+            "id": "cd",
+            "speed": "1G",
+            "cost": 4,
+            "a": {
+              "bridge": "cinder",
+              "port": {
+                "priority": 128,
+                "number": 3
+              }
+            },
+            "b": {
+              "bridge": "drift",
+              "port": {
+                "priority": 128,
+                "number": 3
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "elections": {
+    "L1-R1": {
+      "root": "bastion",
+      "rootPathCost": {
+        "bastion": 0,
+        "cinder": 4,
+        "aerie": 8
+      },
+      "roles": {
+        "aerie:128.1": "root",
+        "cinder:128.1": "designated",
+        "cinder:128.2": "root",
+        "bastion:128.1": "designated"
+      }
+    },
+    "L1-R2": {
+      "root": "cinder",
+      "rootPathCost": {
+        "cinder": 0,
+        "aerie": 4,
+        "bastion": 4
+      },
+      "roles": {
+        "aerie:128.1": "designated",
+        "bastion:128.1": "blocked",
+        "aerie:128.2": "root",
+        "cinder:128.1": "designated",
+        "bastion:128.2": "root",
+        "cinder:128.2": "designated"
+      }
+    },
+    "L2-R1": {
+      "root": "aerie",
+      "rootPathCost": {
+        "aerie": 0,
+        "cinder": 4,
+        "bastion": 8
+      },
+      "roles": {
+        "aerie:128.1": "designated",
+        "bastion:128.1": "blocked",
+        "aerie:128.2": "designated",
+        "cinder:128.1": "root",
+        "bastion:128.2": "root",
+        "cinder:128.2": "designated"
+      }
+    },
+    "L2-R2": {
+      "root": "ridge",
+      "rootPathCost": {
+        "ridge": 0,
+        "bastion": 4,
+        "cinder": 4,
+        "drift": 8
+      },
+      "roles": {
+        "ridge:128.1": "designated",
+        "bastion:128.1": "root",
+        "ridge:128.2": "designated",
+        "cinder:128.1": "root",
+        "drift:128.1": "blocked",
+        "cinder:128.2": "designated",
+        "drift:128.2": "root",
+        "bastion:128.2": "designated"
+      }
+    },
+    "L3-R1": {
+      "root": "aerie",
+      "rootPathCost": {
+        "aerie": 0,
+        "bastion": 4,
+        "cinder": 4
+      },
+      "roles": {
+        "aerie:128.1": "designated",
+        "bastion:128.1": "root",
+        "aerie:128.2": "designated",
+        "cinder:128.1": "root",
+        "bastion:128.2": "designated",
+        "cinder:128.2": "blocked"
+      }
+    },
+    "L3-R2": {
+      "root": "aerie",
+      "rootPathCost": {
+        "aerie": 0,
+        "bastion": 4
+      },
+      "roles": {
+        "aerie:128.1": "designated",
+        "bastion:128.2": "root",
+        "aerie:128.2": "designated",
+        "bastion:128.1": "blocked"
+      }
+    },
+    "L4-R1": {
+      "root": "aerie",
+      "rootPathCost": {
+        "aerie": 0,
+        "bastion": 4,
+        "cinder": 8
+      },
+      "roles": {
+        "aerie:128.1": "designated",
+        "bastion:128.1": "root",
+        "bastion:128.2": "designated",
+        "cinder:128.2": "root"
+      }
+    },
+    "L4-R2": {
+      "root": "bastion",
+      "rootPathCost": {
+        "bastion": 0,
+        "cinder": 4,
+        "drift": 4
+      },
+      "roles": {
+        "cinder:128.2": "root",
+        "bastion:128.1": "designated",
+        "drift:128.2": "root",
+        "bastion:128.2": "designated",
+        "cinder:128.3": "designated",
+        "drift:128.3": "blocked"
+      }
+    },
+    "L4-R2-prefall": {
+      "root": "aerie",
+      "rootPathCost": {
+        "aerie": 0,
+        "cinder": 2,
+        "drift": 4,
+        "bastion": 6
+      },
+      "roles": {
+        "aerie:128.1": "designated",
+        "cinder:128.1": "root",
+        "aerie:128.2": "designated",
+        "drift:128.1": "root",
+        "cinder:128.2": "designated",
+        "bastion:128.1": "root",
+        "drift:128.2": "designated",
+        "bastion:128.2": "blocked",
+        "cinder:128.3": "designated",
+        "drift:128.3": "blocked"
+      }
+    }
+  },
+  "deciding": [
+    {
+      "round": "L2-R2",
+      "step": "rootPort",
+      "subject": "drift",
+      "deciding": "senderBid"
+    },
+    {
+      "round": "L3-R2",
+      "step": "rootPort",
+      "subject": "bastion",
+      "deciding": "senderPid"
+    },
+    {
+      "round": "L3-R1",
+      "step": "designated",
+      "subject": "bc",
+      "deciding": "bid"
+    },
+    {
+      "round": "L4-R2",
+      "step": "designated",
+      "subject": "cd",
+      "deciding": "bid"
+    },
+    {
+      "round": "L2-R1",
+      "step": "rootPort",
+      "subject": "bastion",
+      "deciding": "cost"
+    },
+    {
+      "round": "L1-R1",
+      "step": "root",
+      "subject": "bastion",
+      "deciding": "priority"
+    },
+    {
+      "round": "L1-R2",
+      "step": "root",
+      "subject": "cinder",
+      "deciding": "mac"
+    }
+  ],
+  "cases": [
+    {
+      "id": "1-1-correct",
+      "source": "SC-001 Correct root (1-1)",
+      "round": "L1-R1",
+      "answer": {
+        "root": "bastion",
+        "roles": {}
+      },
+      "expected": {
+        "status": "correct"
+      }
+    },
+    {
+      "id": "1-1-mistake",
+      "source": "SC-001 Mistake (1-1)",
+      "round": "L1-R1",
+      "answer": {
+        "root": "aerie",
+        "roles": {}
+      },
+      "expected": {
+        "status": "incorrect",
+        "reasonCode": "rootPriorityFirst",
+        "referenceText": "Priority is compared first and lower wins. 4096 beats 61440 before the MACs are considered."
+      }
+    },
+    {
+      "id": "1-2-boundary",
+      "source": "SC-001 Boundary (1-2)",
+      "round": "L1-R2",
+      "answer": {
+        "root": "cinder",
+        "roles": {}
+      },
+      "expected": {
+        "status": "correct"
+      }
+    },
+    {
+      "id": "1-2-mistake",
+      "source": "SC-001 Mistake (1-2)",
+      "round": "L1-R2",
+      "answer": {
+        "root": "aerie",
+        "roles": {}
+      },
+      "expected": {
+        "status": "incorrect",
+        "reasonCode": "rootMacNumeric",
+        "referenceText": "Compare the whole MAC address from the left, not the last byte."
+      }
+    },
+    {
+      "id": "2-1-correct",
+      "source": "SC-001 Correct (2-1)",
+      "round": "L2-R1",
+      "answer": {
+        "root": "aerie",
+        "roles": {
+          "bastion:128.2": "root",
+          "cinder:128.1": "root"
+        }
+      },
+      "expected": {
+        "status": "correct"
+      }
+    },
+    {
+      "id": "2-1-mistake",
+      "source": "SC-001 Mistake (2-1)",
+      "round": "L2-R1",
+      "answer": {
+        "root": "aerie",
+        "roles": {
+          "bastion:128.1": "root",
+          "cinder:128.1": "root"
+        }
+      },
+      "expected": {
+        "status": "incorrect",
+        "reasonCode": "rootPortCostNotHops",
+        "referenceText": "The direct bridge costs 19. Through Cinder it costs 4 + 4 = 8. Root path cost adds costs; it doesn't count hops."
+      }
+    },
+    {
+      "id": "2-2-boundary",
+      "source": "SC-001 Boundary (2-2)",
+      "round": "L2-R2",
+      "answer": {
+        "root": "ridge",
+        "roles": {
+          "bastion:128.1": "root",
+          "cinder:128.1": "root",
+          "drift:128.2": "root"
+        }
+      },
+      "expected": {
+        "status": "correct"
+      }
+    },
+    {
+      "id": "2-2-mistake",
+      "source": "SC-001 Mistake (2-2)",
+      "round": "L2-R2",
+      "answer": {
+        "root": "ridge",
+        "roles": {
+          "bastion:128.1": "root",
+          "cinder:128.1": "root",
+          "drift:128.1": "root"
+        }
+      },
+      "expected": {
+        "status": "incorrect",
+        "reasonCode": "rootPortSenderBid",
+        "referenceText": "Both paths cost 8. Next, compare the sender's Bridge ID: Bastion (…:0b) beats Cinder (…:0c). Your own port number only matters after that."
+      }
+    },
+    {
+      "id": "3-1-correct",
+      "source": "SC-001 Correct (3-1) / AC2",
+      "round": "L3-R1",
+      "answer": {
+        "root": "aerie",
+        "roles": {
+          "aerie:128.1": "designated",
+          "aerie:128.2": "designated",
+          "bastion:128.1": "root",
+          "cinder:128.1": "root",
+          "bastion:128.2": "designated",
+          "cinder:128.2": "blocked"
+        }
+      },
+      "expected": {
+        "status": "correct",
+        "referenceText": "Bridge ID tie-break"
+      }
+    },
+    {
+      "id": "3-1-ac3",
+      "source": "AC3 / spec worked interaction",
+      "round": "L3-R1",
+      "answer": {
+        "root": "aerie",
+        "roles": {
+          "aerie:128.1": "designated",
+          "aerie:128.2": "designated",
+          "bastion:128.1": "root",
+          "cinder:128.1": "root",
+          "bastion:128.2": "blocked",
+          "cinder:128.2": "designated"
+        }
+      },
+      "expected": {
+        "status": "incorrect",
+        "reasonCode": "designatedByBid",
+        "referenceText": "Both ends of the Bastion–Cinder bridge offer root path cost 4, so the tie goes to the lower Bridge ID.",
+        "loops": [],
+        "unreachable": []
+      }
+    },
+    {
+      "id": "3-1-wrong-shape",
+      "source": "SC-001 Wrong shape (3-1)",
+      "round": "L3-R1",
+      "answer": {
+        "root": "aerie",
+        "roles": {
+          "aerie:128.1": "designated",
+          "aerie:128.2": "designated",
+          "bastion:128.1": "root",
+          "cinder:128.1": "root",
+          "bastion:128.2": "blocked",
+          "cinder:128.2": "blocked"
+        }
+      },
+      "expected": {
+        "status": "incorrect",
+        "reasonCode": "oneEndBlocks",
+        "referenceText": "Only one end of a link blocks. Bastion's end is Designated.",
+        "loops": [],
+        "unreachable": []
+      }
+    },
+    {
+      "id": "3-1-loop",
+      "source": "SC-001 Loop (consequence)",
+      "round": "L3-R1",
+      "answer": {
+        "root": "aerie",
+        "roles": {
+          "aerie:128.1": "designated",
+          "aerie:128.2": "designated",
+          "bastion:128.1": "root",
+          "cinder:128.1": "root",
+          "bastion:128.2": "designated",
+          "cinder:128.2": "designated"
+        }
+      },
+      "expected": {
+        "status": "incorrect",
+        "reasonCode": "designatedByBid",
+        "loops": [
+          [
+            "aerie",
+            "bastion",
+            "cinder",
+            "aerie"
+          ]
+        ],
+        "unreachable": []
+      }
+    },
+    {
+      "id": "3-1-unreachable",
+      "source": "AC12 (added)",
+      "round": "L3-R1",
+      "answer": {
+        "root": "aerie",
+        "roles": {
+          "aerie:128.1": "designated",
+          "aerie:128.2": "designated",
+          "bastion:128.1": "root",
+          "cinder:128.1": "blocked",
+          "bastion:128.2": "designated",
+          "cinder:128.2": "blocked"
+        }
+      },
+      "expected": {
+        "status": "incorrect",
+        "reasonCode": "rootPortCostNotHops",
+        "loops": [],
+        "unreachable": [
+          "cinder"
+        ]
+      }
+    },
+    {
+      "id": "3-2-boundary",
+      "source": "SC-001 Boundary (3-2)",
+      "round": "L3-R2",
+      "answer": {
+        "root": "aerie",
+        "roles": {
+          "aerie:128.1": "designated",
+          "aerie:128.2": "designated",
+          "bastion:128.2": "root",
+          "bastion:128.1": "blocked"
+        }
+      },
+      "expected": {
+        "status": "correct"
+      }
+    },
+    {
+      "id": "3-2-mistake",
+      "source": "SC-001 Mistake (3-2)",
+      "round": "L3-R2",
+      "answer": {
+        "root": "aerie",
+        "roles": {
+          "aerie:128.1": "designated",
+          "aerie:128.2": "designated",
+          "bastion:128.1": "root",
+          "bastion:128.2": "blocked"
+        }
+      },
+      "expected": {
+        "status": "incorrect",
+        "reasonCode": "rootPortSenderPid",
+        "referenceText": "Same cost, same sender bridge. Compare the sender's Port ID: Aerie 128.1 beats Aerie 128.2, so your gate facing Aerie 128.1 is the way home.",
+        "loops": [],
+        "unreachable": []
+      }
+    },
+    {
+      "id": "4-1-correct",
+      "source": "SC-001 Correct (4-1)",
+      "round": "L4-R1",
+      "answer": {
+        "root": "aerie",
+        "roles": {
+          "aerie:128.1": "designated",
+          "bastion:128.1": "root",
+          "bastion:128.2": "designated",
+          "cinder:128.2": "root"
+        }
+      },
+      "expected": {
+        "status": "correct"
+      }
+    },
+    {
+      "id": "4-1-still-blocked",
+      "source": "Level 4 mistake 'a blocked port stays blocked' (added)",
+      "round": "L4-R1",
+      "answer": {
+        "root": "aerie",
+        "roles": {
+          "aerie:128.1": "designated",
+          "bastion:128.1": "root",
+          "bastion:128.2": "designated",
+          "cinder:128.2": "blocked"
+        }
+      },
+      "expected": {
+        "status": "incorrect",
+        "reasonCode": "failureUnblock",
+        "referenceText": "It was blocked before the fall, but after a failure every role is elected again.",
+        "loops": [],
+        "unreachable": [
+          "cinder"
+        ]
+      }
+    },
+    {
+      "id": "4-2-correct",
+      "source": "SC-001 Correct (4-2)",
+      "round": "L4-R2",
+      "answer": {
+        "root": "bastion",
+        "roles": {
+          "bastion:128.1": "designated",
+          "bastion:128.2": "designated",
+          "cinder:128.2": "root",
+          "cinder:128.3": "designated",
+          "drift:128.2": "root",
+          "drift:128.3": "blocked"
+        }
+      },
+      "expected": {
+        "status": "correct"
+      }
+    },
+    {
+      "id": "4-2-nearest",
+      "source": "SC-001 Mistake (4-2): crown the island nearest the old root",
+      "round": "L4-R2",
+      "answer": {
+        "root": "cinder",
+        "roles": {
+          "cinder:128.2": "designated",
+          "cinder:128.3": "designated",
+          "bastion:128.1": "root",
+          "bastion:128.2": "blocked",
+          "drift:128.3": "root",
+          "drift:128.2": "designated"
+        }
+      },
+      "expected": {
+        "status": "incorrect",
+        "reasonCode": "failureNewRoot",
+        "referenceText": "The lowest remaining Bridge ID wins: Bastion (8192 · …:0b) beats Cinder (32768 · …:0c)."
+      }
+    },
+    {
+      "id": "4-2-unblock",
+      "source": "SC-001 Mistake (4-2): Bastion 128.2 left Blocked",
+      "round": "L4-R2",
+      "answer": {
+        "root": "bastion",
+        "roles": {
+          "bastion:128.1": "designated",
+          "bastion:128.2": "blocked",
+          "cinder:128.2": "root",
+          "cinder:128.3": "designated",
+          "drift:128.2": "root",
+          "drift:128.3": "blocked"
+        }
+      },
+      "expected": {
+        "status": "incorrect",
+        "reasonCode": "failureUnblock",
+        "referenceText": "Bastion is the root bridge, so every one of its ports is Designated",
+        "loops": [],
+        "unreachable": [
+          "drift"
+        ]
+      }
+    }
+  ]
+}

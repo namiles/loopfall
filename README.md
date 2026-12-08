@@ -1,50 +1,37 @@
-> **For the attendee — remove this block before publishing.**
-> Copy this file to **`README.md` in the root of your own game repository**.
-> Replace every `[BRACKETED PLACEHOLDER]`. Keep the status honest: a plan is not
-> an implementation, and an unrun check is not a pass. Delete sections you don't
-> use. Add a screenshot or live link only after the file/site exists.
+# Loopfall
 
-# [GAME NAME]
+**Crown the root island, raise the right gates, and learn how Spanning Tree elects a loop-free network.**
 
-**[A SHORT, MEMORABLE LINE ABOUT THE PLAYER'S ACTION AND THE SKILL IT TEACHES].**
-
-[GAME NAME] is a browser game for [TARGET LEARNER]. You play as [ROLE], making [CORE DECISION] to [VISIBLE GOAL]. Each round explains the result so you can use what you learned on the next challenge.
+Loopfall is a browser game for networking students who have met switches but not yet the Spanning Tree Protocol. You play as the Warden of a sky archipelago, where each floating island is a switch (a bridge) and each rope bridge is a link. You decide which island is the root and which gates stay open so that every island has exactly one way home. Each round explains the result, so you can use what you learned in the next challenge.
 
 A project from **NAF AC6 — Loop Engineering, Spec-Driven Development & the Future of VibeOps**.
 
 | Project | Details |
 | --- | --- |
-| Status | Planning — update to prototype/playable/verified only when accurate |
-| Networking topic | [TOPIC AND TECHNICAL CONTEXT] |
-| Typical session | [EXPECTED PLAY TIME] |
+| Status | Playable prototype: all 8 rounds play in an illustrated view (original Blender art) with a schematic fallback; content not yet source-reviewed (see Verification) |
+| Networking topic | IEEE 802.1D Spanning Tree election: Bridge ID, root path cost, root ports, designated and blocked ports, re-election after a failure |
+| Typical session | About 15 minutes (target; not yet playtested) |
 | Live demo | Not published yet |
-| Built by | [NAME(S) / GITHUB HANDLE(S)] |
-
-<!-- Optional after implementation: add ![Describe the game screen](docs/gameplay.png)
-     only after committing a real screenshot at that path. Replace the demo text
-     above with a working Markdown link after testing the deployed game. -->
+| Built by | [YOUR NAME / GITHUB HANDLE] |
 
 ## The challenge
 
-[DESCRIBE ONE ROUND IN TWO OR THREE SENTENCES USING REAL NETWORK VALUES. SAY WHAT THE PLAYER SEES, WHAT THEY DECIDE, AND WHAT THE GAME SHOWS AFTER THE DECISION].
-
-For example, a routing game might ask you to inspect a destination and several routes, choose an exit, then explain the matching prefix. Replace this example with your game's actual experience.
+In "The Triangle", three islands are joined by 1 Gb/s bridges (cost 4 each). Aerie (4096 · 02:00:00:00:00:0a) is already crowned root. Bastion and Cinder both reach it for cost 4. You set a role on every gate: Root (way home), Designated or Blocked. If you block Bastion's end of the Bastion–Cinder bridge, the game explains that both ends tie on cost, that Bastion's lower Bridge ID wins the tie, and that only one end of a link blocks. It marks the gates to check, without giving away their roles. Leave every gate open and the three bridges turn into a storm: "Loop: Aerie → Bastion → Cinder → Aerie."
 
 ## What you'll learn
 
 | By the end, you can… | You'll practice by… |
 | --- | --- |
-| [OBSERVABLE SKILL 1] | [PLAYER ACTION 1] |
-| [OBSERVABLE SKILL 2] | [PLAYER ACTION 2] |
-| [OBSERVABLE SKILL 3] | [PLAYER ACTION 3] |
+| Pick the root bridge by comparing priority, then MAC (LO1) | Crowning one island in Level 1 |
+| Choose each bridge's root port by cost, then sender Bridge ID, sender Port ID and own Port ID (LO2) | Marking each island's way home in Level 2 |
+| Decide which end of each link is Designated and which ports block (LO3) | Setting every gate's role in Level 3 |
+| Re-run the election after a link or bridge fails (LO4) | Rebuilding the tree after a fall in Level 4 |
 
-**Before playing:** [PRIOR KNOWLEDGE, OR “NO PRIOR KNOWLEDGE; THE FIRST BRIEFING TEACHES THE BASICS”].
+**Before playing:** no STP knowledge needed. The first briefing teaches the basics. It helps to know what a switch and a MAC address are.
 
 ## Play locally
 
-These instructions apply after the game has been implemented and `index.html` exists. Download this repository or clone it using the URL from GitHub's **Code** button, then open a terminal in the project root.
-
-For the starter plan's static HTML/CSS/JavaScript build:
+Download this repository or clone it using the URL from GitHub's **Code** button, then open a terminal in the project root.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -58,73 +45,88 @@ py -m http.server 8000 --bind 127.0.0.1
 
 Open **http://127.0.0.1:8000** in your browser. Keep the terminal running; **Ctrl+C** stops the server. If port 8000 is busy, use 8001 in both the command and URL.
 
-The starter build loads JavaScript modules and JSON over HTTP. Use the server URL to preview it. If you chose a different stack, replace these instructions with the commands you actually tested. [Why modules need serving](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
+The game loads JavaScript modules and JSON over HTTP, so opening `index.html` directly from disk will not work. [Why modules need serving](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
 
 ## How to play
 
-1. Read the briefing and inspect [THE CHALLENGE DATA].
-2. [MAKE THE CORE CHOICE] and submit it.
-3. Read the explanation. A wrong answer lets you retry; a correct answer enables Next.
-4. Use a hint or worked solution when you need help. Assistance is recorded separately from completion.
-5. Finish [NUMBER OF LEVELS/ROUNDS] to reach the session summary.
+1. Read the level briefing and its worked example, then press **Begin**.
+2. Inspect the islands (priority and MAC) and bridges (speed and cost) on the map or in the **Ledger** table.
+3. Crown the root and set gate roles, then press **Submit**.
+4. Read the explanation. A wrong answer marks the choices to check and lets you retry; a correct answer lights the tree and enables **Next**.
+5. Use **Hint** (two tiers) or **Worked solution** when you need help. Help is recorded as assistance, separately from completion.
+6. Finish 4 levels of 2 rounds each to reach the session summary. In Level 4 you first see the old tree and what fell, then press **Continue** to rebuild.
 
 | Control | Action |
 | --- | --- |
-| [ACTUAL POINTER CONTROL] | [ACTION] |
-| [ACTUAL KEYBOARD CONTROL] | [ACTION] |
-| Hint / solution | [ACTUAL HELP BEHAVIOR] |
-| Restart | [ACTUAL RESET AND CONFIRMATION BEHAVIOR] |
+| Click an island | Crown it as root (Levels 1 and 4) |
+| Click a gate | Cycle its role: not set → Root → Designated → Blocked (Level 2 cycles not set ↔ Root) |
+| Tab / Shift+Tab, Enter or Space | Move between islands, gates, Ledger and buttons; Enter or Space crowns an island or cycles a gate |
+| Ledger | Radio buttons to crown and a drop-down per gate: every action works without the map |
+| Hide map / Show map | Ledger-only view (the default below 720 px wide) |
+| Hint / Worked solution | Hint 1 explains the method, Hint 2 gives a worked step, then the worked solution lists every election step beside the board |
+| Restart | Asks for confirmation; Confirm clears all progress and returns to the first briefing; Cancel or Escape changes nothing |
 
-**Progress:** [WHAT IS COUNTED, WHEN A ROUND COMPLETES, AND WHAT HAPPENS ON RELOAD].
+**Progress:** A round completes on the first correct submission. Each valid submission counts as one attempt until then. Submissions with missing choices, and unchanged resubmissions, are not counted. Hints and the worked solution are recorded as assistance. Progress lives only in the open page: reloading starts a new session.
 
 ## What this game models
 
-[STATE THE PRECISE TECHNICAL MODEL AND TWO OR THREE IMPORTANT ASSUMPTIONS].
+The settled (converged) result of the IEEE 802.1D spanning-tree election. The lowest Bridge ID (priority, then MAC) is root. Each other bridge's root port is the lowest of (root path cost, sender Bridge ID, sender Port ID, own Port ID). On each link, the end with the lower (root path cost, Bridge ID, Port ID) is Designated, and every other port blocks (RSTP calls it Alternate). Link costs use the 802.1D-1998 short values: 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2.
 
-**Outside the model:** [ADJACENT BEHAVIOR THE GAME DOES NOT SIMULATE].
+Assumptions: point-to-point links only, one VLAN (the system ID extension is ignored), one cost per link in both directions, and a converged network.
+
+**Outside the model:** timers and the listening and learning states, BPDU timing, shared segments and Backup ports, per-VLAN or multiple spanning trees, PortFast and other vendor features, and long path-cost values (mentioned in a briefing only).
 
 | Reference | What it supports |
 | --- | --- |
-| [AUTHORITATIVE TITLE, URL, AND SECTION] | [SPECIFIC RULE OR CLAIM] |
+| IEEE Std 802.1D-2004, Clause 17: priority vectors and port role selection (section numbers not yet confirmed) | Election order and tie-breaks |
+| IEEE Std 802.1D-1998, Clause 8: Path Cost table (not yet confirmed) | Short cost values |
+| Cisco, "Understand and Configure Spanning Tree Protocol (STP) on Catalyst Switches" (URL not yet confirmed) | Plain-language explanation |
+
+These references have **not yet been checked against the source text**. See `docs/verification.md`.
 
 ## How it was built
 
-The project follows the workshop's Spec Kit workflow: **constitution → specify → clarify → plan → tasks → analyze → implement**. The verification section below records which behaviors have actually been checked.
+The project follows the workshop's Spec Kit workflow: **constitution → specify → clarify → plan → tasks → analyze → implement**. The verification section below records which behaviours have actually been checked.
 
-- **Stack:** [ACTUAL LANGUAGES/LIBRARIES].
-- **Build tools:** [CODING AGENT / SPEC KIT VERSION / OPTIONAL TOOLS ACTUALLY USED].
-- **Runtime:** [WHAT A PLAYER'S BROWSER NEEDS; DEFAULT IS STATIC FILES WITH NO MODEL OR API KEY].
+- **Stack:** HTML, CSS and native JavaScript modules; SVG for the board. No libraries, no build step.
+- **Build tools:** Claude Code with GitHub Spec Kit; Node's built-in test runner for the engine tests.
+- **Runtime:** static files only. No model, no API key, no external requests, no web fonts.
 - **Planning inputs:** `StarterKit/CONSTITUTION.md`, `StarterKit/SPEC.md`, `StarterKit/PLAN.md`.
-- **Working artifacts:** [ACTUAL GENERATED CONSTITUTION, SPEC, PLAN, AND TASK PATHS].
-- **One useful design decision:** [A CONCRETE QUESTION OR ANALYSIS FINDING THAT CHANGED THE BUILD].
+- **Working artifacts:** `.specify/memory/constitution.md`, `specs/001-loopfall-first-playable/` (`spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`).
+- **One useful design decision:** Analysis found that one remediation would have shown "Expected: Designated" after a wrong answer, revealing the answer and breaking the constitution's rule that feedback explains rather than reveals. Wrong answers now mark the choices to check, and explain only the first wrong election step.
 
 ## Verification
 
-**Last checked:** [DATE, BROWSER/OS, AND COMMIT OR BUILD IDENTIFIER].
+**Last checked:** 2026-12-07, macOS, Node 26.3, Brave 158 (Chromium) headless and in a normal window; uncommitted working tree after `6d83ef3`. Full record: [`docs/verification.md`](docs/verification.md).
 
-For the starter plan, run the local server and open **http://127.0.0.1:8000/tests/** after the agent has implemented the test runner. Replace this instruction if your project uses a different test command. Record test totals and failures; an empty test suite is not success.
+```sh
+node --test 'tests/*.test.js'
+```
+
+Then, with the server running, open **http://127.0.0.1:8000/tests/** (engine tests in the browser) and **http://127.0.0.1:8000/tests/smoke.html** (a scripted playthrough of all eight rounds through the Ledger).
 
 | Check | Result | Evidence / notes |
 | --- | --- | --- |
-| Correct, incorrect, and boundary cases | Not run | [CASE IDS AND RESULT OR FAILURE] |
-| Briefings and explanations checked against sources | Not run | [REVIEWER / REFERENCE NOTES] |
-| Retry, hint, duplicate Submit, completion, restart | Not run | [OBSERVED BEHAVIOR] |
-| Keyboard-only core playthrough | Not run | [BROWSER / OBSERVATIONS] |
-| Narrow layout and reduced motion | Not run | [VIEWPORT / OBSERVATIONS] |
-| Fresh checkout run instructions | Not run | [COMMAND / RESULT] |
-| Published demo, if used | Not run | [URL / RESULT, OR REMOVE ROW] |
+| Correct, incorrect, and boundary cases | Pass (automated) | 121/121 Node tests, 114/114 browser tests; all 20 hand-worked cases. Second-person review of the cases not done |
+| Briefings and explanations checked against sources | Not run | Sources not yet verified; no content review |
+| Retry, hint, duplicate Submit, completion, restart | Pass (automated) | State tests and the 75-check smoke playthrough (71 checks with art blocked) |
+| Keyboard-only core playthrough | Partial | One full round played by keyboard in a Brave window, plus Tab order and Enter/Space on gates in Level 3; not all eight rounds, no screen reader |
+| Narrow layout and reduced motion | Partial | Screenshots at 1280×720 and 360 px in one browser; reduced motion stops all animations (automated) |
+| Fresh checkout run instructions | Not run | |
+| Published demo, if used | Not run | |
 
 ## Known limitations and next steps
 
-- **Known limitation:** [SPECIFIC UNIMPLEMENTED OR IMPERFECT BEHAVIOR].
-- **Next improvement:** [ONE SMALL CHANGE AND WHY IT HELPS LEARNING].
+- **Known limitation:** the illustrated view has been checked only in Chromium, and its colour-vision review used simulations, not testers. The A10 UI ornament and the README screenshot are not done.
+- **Known limitation:** sources and teaching text have not been checked against IEEE 802.1D by a reviewer, and no playtest has been run.
+- **Next improvement:** verify the references and review every briefing and explanation against them, because accurate explanations matter more to learning than art.
 
 Found an incorrect answer or unclear explanation? Open an issue with the level/round, input values, your choice, expected result, actual result, and a reference if available.
 
 ## Credits
 
-Created by [AUTHORS]. Workshop by John Capobianco, Joksan Flores, and Elliot Conner. Adapted from the [NAF AC6 workshop materials](https://github.com/automateyournetwork/NAF_AC6) and [Networking Video Game Starter Kit](https://github.com/automateyournetwork/NetworkingVideoGameStarterKit), using [GitHub Spec Kit](https://github.com/github/spec-kit).
+Created by [YOUR NAME / GITHUB HANDLE]. Workshop by John Capobianco, Joksan Flores, and Elliot Conner. Adapted from the [NAF AC6 workshop materials](https://github.com/automateyournetwork/NAF_AC6) and [Networking Video Game Starter Kit](https://github.com/automateyournetwork/NetworkingVideoGameStarterKit), using [GitHub Spec Kit](https://github.com/github/spec-kit).
 
-**Assets and dependencies:** [CREDIT THE ACTUAL SOURCES, OR STATE THAT THE GAME USES ONLY ORIGINAL ASSETS].
+**Assets and dependencies:** no third-party code or assets. The favicon and logotype are original SVGs, and the sprites are original Blender renders (`assets/src/`), all made with AI assistance; provenance is in `assets/manifest.json`.
 
-**License:** [NAME THE LICENSE INCLUDED IN THIS REPOSITORY; ADD A LINK TO THE ACTUAL FILE].
+**License:** Apache License 2.0. See [LICENSE](LICENSE).

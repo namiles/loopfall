@@ -1,0 +1,757 @@
+{
+  "budget": {
+    "pageBytes": 3670016,
+    "runtimeArtBytes": 3145728,
+    "sheetBytes": 512000,
+    "codeDataBytes": 307200,
+    "fontBytes": 0,
+    "cardBytes": 1048576,
+    "screenshotBytes": 512000
+  },
+  "assets": [
+    {
+      "id": "favicon",
+      "file": "assets/icons/favicon.svg",
+      "bytes": 458,
+      "runtime": true,
+      "concept": "A12 monochrome-style app icon: crowned root island",
+      "anchor": null,
+      "alt": "Loopfall icon: a crowned island",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/favicon.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the spec.md art direction (palette, crowned root island).",
+        "script": null,
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "logotype",
+      "file": "assets/icons/logotype.svg",
+      "bytes": 464,
+      "runtime": true,
+      "concept": "A11 logotype (full)",
+      "anchor": null,
+      "alt": "Loopfall",
+      "licence": "original",
+      "provenance": {
+        "tool": "Hand-written SVG",
+        "toolVersion": "n/a",
+        "source": "assets/icons/logotype.svg",
+        "prompt": "Written by an AI coding assistant during /speckit-implement from the spec.md art direction (palette, crowned root island).",
+        "script": null,
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "beacon-idle",
+      "file": "assets/sprites/beacon-idle.webp",
+      "bytes": 2480,
+      "runtime": true,
+      "concept": "A2 root beacon and crown = root bridge (idle)",
+      "anchor": {
+        "x": 14.8,
+        "y": 51.2
+      },
+      "size": {
+        "width": 29,
+        "height": 60
+      },
+      "alt": "Gold beacon crystal on a stone plinth beneath a floating crown",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A2_beacon_idle",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "beacon-ignite",
+      "file": "assets/sprites/beacon-ignite.webp",
+      "bytes": 2398,
+      "runtime": true,
+      "concept": "A2 root beacon and crown = root bridge (crowning)",
+      "anchor": {
+        "x": 14.8,
+        "y": 51.2
+      },
+      "size": {
+        "width": 29,
+        "height": 60
+      },
+      "alt": "Glowing gold beacon crystal beneath a floating crown",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A2_beacon_ignite",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "bridge-forwarding",
+      "file": "assets/sprites/bridge-forwarding.webp",
+      "bytes": 1648,
+      "runtime": true,
+      "concept": "A4 rope bridge = link, forwarding",
+      "anchor": {
+        "x": 16.0,
+        "y": 14.5
+      },
+      "size": {
+        "width": 32,
+        "height": 29
+      },
+      "alt": "Tile of wooden planks with glowing ropes",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A4_bridge_forwarding",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "bridge-idle",
+      "file": "assets/sprites/bridge-idle.webp",
+      "bytes": 1594,
+      "runtime": true,
+      "concept": "A4 rope bridge = link, no tree yet",
+      "anchor": {
+        "x": 16.0,
+        "y": 14.5
+      },
+      "size": {
+        "width": 32,
+        "height": 29
+      },
+      "alt": "Tile of greyed wooden planks with ropes",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A4_bridge_idle",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "bridge-snapping",
+      "file": "assets/sprites/bridge-snapping.webp",
+      "bytes": 1830,
+      "runtime": true,
+      "concept": "A4 rope bridge = link, failed",
+      "anchor": {
+        "x": 16.0,
+        "y": 16.0
+      },
+      "size": {
+        "width": 32,
+        "height": 30
+      },
+      "alt": "Tile of wooden planks with a broken plank and a sagging rope",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A4_bridge_snapping",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "gatehouse-lantern",
+      "file": "assets/sprites/gatehouse-lantern.webp",
+      "bytes": 2944,
+      "runtime": true,
+      "concept": "A3 gatehouse with amber lantern = root port (the way home)",
+      "anchor": {
+        "x": 26.2,
+        "y": 97.7
+      },
+      "size": {
+        "width": 52,
+        "height": 110
+      },
+      "alt": "Stone gatehouse with an amber lantern hanging toward its bridge",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A3_gatehouse_lantern",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "gatehouse-neutral",
+      "file": "assets/sprites/gatehouse-neutral.webp",
+      "bytes": 1984,
+      "runtime": true,
+      "concept": "A3 gatehouse = port, no role set",
+      "anchor": {
+        "x": 26.2,
+        "y": 72.7
+      },
+      "size": {
+        "width": 52,
+        "height": 85
+      },
+      "alt": "Stone gatehouse with an open dark doorway",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A3_gatehouse_neutral",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "gatehouse-pennant",
+      "file": "assets/sprites/gatehouse-pennant.webp",
+      "bytes": 3114,
+      "runtime": true,
+      "concept": "A3 gatehouse with teal pennant = designated port",
+      "anchor": {
+        "x": 26.2,
+        "y": 85.7
+      },
+      "size": {
+        "width": 62,
+        "height": 98
+      },
+      "alt": "Stone gatehouse with a teal pennant flying from its roof",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A3_gatehouse_pennant",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "gatehouse-portcullis",
+      "file": "assets/sprites/gatehouse-portcullis.webp",
+      "bytes": 2404,
+      "runtime": true,
+      "concept": "A3 gatehouse with portcullis down = blocked (alternate) port",
+      "anchor": {
+        "x": 26.2,
+        "y": 72.7
+      },
+      "size": {
+        "width": 52,
+        "height": 85
+      },
+      "alt": "Stone gatehouse with its slate portcullis lowered",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A3_gatehouse_portcullis",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "island-craggy-large",
+      "file": "assets/sprites/island-craggy-large.webp",
+      "bytes": 4886,
+      "runtime": true,
+      "concept": "A1 floating island = switch (bridge)",
+      "anchor": {
+        "x": 74.2,
+        "y": 53.6
+      },
+      "size": {
+        "width": 148,
+        "height": 145
+      },
+      "alt": "Floating island of warm stone with a moss top and two small trees, craggy shape, large",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A1_island_craggy_large",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "island-craggy-large-dim",
+      "file": "assets/sprites/island-craggy-large-dim.webp",
+      "bytes": 4282,
+      "runtime": true,
+      "concept": "A1 floating island = switch (bridge) (dimmed: unreachable)",
+      "anchor": {
+        "x": 74.2,
+        "y": 53.6
+      },
+      "size": {
+        "width": 148,
+        "height": 145
+      },
+      "alt": "Floating island of warm stone with a moss top and two small trees, craggy shape, large, greyed out",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A1_island_craggy_large_dim",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "island-craggy-small",
+      "file": "assets/sprites/island-craggy-small.webp",
+      "bytes": 3886,
+      "runtime": true,
+      "concept": "A1 floating island = switch (bridge)",
+      "anchor": {
+        "x": 58.6,
+        "y": 42.8
+      },
+      "size": {
+        "width": 117,
+        "height": 116
+      },
+      "alt": "Floating island of warm stone with a moss top and two small trees, craggy shape, small",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A1_island_craggy_small",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "island-craggy-small-dim",
+      "file": "assets/sprites/island-craggy-small-dim.webp",
+      "bytes": 3462,
+      "runtime": true,
+      "concept": "A1 floating island = switch (bridge) (dimmed: unreachable)",
+      "anchor": {
+        "x": 58.6,
+        "y": 42.8
+      },
+      "size": {
+        "width": 117,
+        "height": 116
+      },
+      "alt": "Floating island of warm stone with a moss top and two small trees, craggy shape, small, greyed out",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A1_island_craggy_small_dim",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "island-long-large",
+      "file": "assets/sprites/island-long-large.webp",
+      "bytes": 5348,
+      "runtime": true,
+      "concept": "A1 floating island = switch (bridge)",
+      "anchor": {
+        "x": 77.7,
+        "y": 54.8
+      },
+      "size": {
+        "width": 155,
+        "height": 150
+      },
+      "alt": "Floating island of warm stone with a moss top and two small trees, long shape, large",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A1_island_long_large",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "island-long-large-dim",
+      "file": "assets/sprites/island-long-large-dim.webp",
+      "bytes": 4734,
+      "runtime": true,
+      "concept": "A1 floating island = switch (bridge) (dimmed: unreachable)",
+      "anchor": {
+        "x": 77.7,
+        "y": 54.8
+      },
+      "size": {
+        "width": 155,
+        "height": 150
+      },
+      "alt": "Floating island of warm stone with a moss top and two small trees, long shape, large, greyed out",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A1_island_long_large_dim",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "island-long-small",
+      "file": "assets/sprites/island-long-small.webp",
+      "bytes": 4252,
+      "runtime": true,
+      "concept": "A1 floating island = switch (bridge)",
+      "anchor": {
+        "x": 61.5,
+        "y": 43.6
+      },
+      "size": {
+        "width": 123,
+        "height": 119
+      },
+      "alt": "Floating island of warm stone with a moss top and two small trees, long shape, small",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A1_island_long_small",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "island-long-small-dim",
+      "file": "assets/sprites/island-long-small-dim.webp",
+      "bytes": 3750,
+      "runtime": true,
+      "concept": "A1 floating island = switch (bridge) (dimmed: unreachable)",
+      "anchor": {
+        "x": 61.5,
+        "y": 43.6
+      },
+      "size": {
+        "width": 123,
+        "height": 119
+      },
+      "alt": "Floating island of warm stone with a moss top and two small trees, long shape, small, greyed out",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A1_island_long_small_dim",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "island-round-large",
+      "file": "assets/sprites/island-round-large.webp",
+      "bytes": 4978,
+      "runtime": true,
+      "concept": "A1 floating island = switch (bridge)",
+      "anchor": {
+        "x": 74.7,
+        "y": 54.4
+      },
+      "size": {
+        "width": 152,
+        "height": 148
+      },
+      "alt": "Floating island of warm stone with a moss top and two small trees, round shape, large",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A1_island_round_large",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "island-round-large-dim",
+      "file": "assets/sprites/island-round-large-dim.webp",
+      "bytes": 4362,
+      "runtime": true,
+      "concept": "A1 floating island = switch (bridge) (dimmed: unreachable)",
+      "anchor": {
+        "x": 74.7,
+        "y": 54.4
+      },
+      "size": {
+        "width": 152,
+        "height": 148
+      },
+      "alt": "Floating island of warm stone with a moss top and two small trees, round shape, large, greyed out",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A1_island_round_large_dim",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "island-round-small",
+      "file": "assets/sprites/island-round-small.webp",
+      "bytes": 3910,
+      "runtime": true,
+      "concept": "A1 floating island = switch (bridge)",
+      "anchor": {
+        "x": 59.3,
+        "y": 43.3
+      },
+      "size": {
+        "width": 121,
+        "height": 118
+      },
+      "alt": "Floating island of warm stone with a moss top and two small trees, round shape, small",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A1_island_round_small",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "island-round-small-dim",
+      "file": "assets/sprites/island-round-small-dim.webp",
+      "bytes": 3492,
+      "runtime": true,
+      "concept": "A1 floating island = switch (bridge) (dimmed: unreachable)",
+      "anchor": {
+        "x": 59.3,
+        "y": 43.3
+      },
+      "size": {
+        "width": 121,
+        "height": 118
+      },
+      "alt": "Floating island of warm stone with a moss top and two small trees, round shape, small, greyed out",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A1_island_round_small_dim",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "bird-flight",
+      "file": "assets/sprites/bird-flight.webp",
+      "bytes": 5240,
+      "runtime": true,
+      "concept": "A6 messenger bird = BPDU (flight cycle sheet)",
+      "anchor": {
+        "x": 19.3,
+        "y": 21.4
+      },
+      "size": {
+        "width": 38,
+        "height": 38
+      },
+      "frames": 6,
+      "alt": "Six-frame flight cycle of a small white messenger bird with blue wing tips",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A6_bird-flight",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "bird-perched",
+      "file": "assets/sprites/bird-perched.webp",
+      "bytes": 1338,
+      "runtime": true,
+      "concept": "A6 messenger bird = BPDU still heard at a blocked port",
+      "anchor": {
+        "x": 14.1,
+        "y": 11.7
+      },
+      "size": {
+        "width": 26,
+        "height": 23
+      },
+      "alt": "Small white messenger bird perched with folded wings",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A6_bird_perched",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "clouds-mid",
+      "file": "assets/sprites/clouds-mid.webp",
+      "bytes": 15124,
+      "runtime": true,
+      "concept": "A9 sky backdrop, mid cloud layer (tiles horizontally)",
+      "anchor": {
+        "x": 384.0,
+        "y": 88.6
+      },
+      "size": {
+        "width": 768,
+        "height": 61
+      },
+      "alt": "Band of soft lilac low-poly clouds",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A9_clouds_mid",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "clouds-near",
+      "file": "assets/sprites/clouds-near.webp",
+      "bytes": 5498,
+      "runtime": true,
+      "concept": "A9 sky backdrop, near wisp layer (tiles horizontally)",
+      "anchor": {
+        "x": 384.0,
+        "y": 41.0
+      },
+      "size": {
+        "width": 768,
+        "height": 41
+      },
+      "alt": "Thin white low-poly cloud wisps",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A9_clouds_near",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    },
+    {
+      "id": "crumble",
+      "file": "assets/sprites/crumble.webp",
+      "bytes": 28966,
+      "runtime": true,
+      "concept": "A8 island fall = bridge (switch) failure, Level 4",
+      "anchor": {
+        "x": 79.5,
+        "y": 54.3
+      },
+      "size": {
+        "width": 157,
+        "height": 198
+      },
+      "frames": 6,
+      "alt": "Six-frame sequence of a floating island breaking apart and falling",
+      "licence": "original",
+      "provenance": {
+        "tool": "Blender",
+        "toolVersion": "5.3.0",
+        "source": "assets/src/loopfall.blend#A8_crumble",
+        "prompt": "Procedural model written by an AI coding assistant (Claude Code) from the StarterKit/SPEC.md art direction; reviewed by eye in a concept sheet (assets/src/concept/sheet.html).",
+        "script": "assets/src/build_scene.py + assets/src/render.py",
+        "date": "2026-12-07",
+        "author": "Claude Code (AI coding assistant)",
+        "aiAssisted": true
+      }
+    }
+  ]
+}

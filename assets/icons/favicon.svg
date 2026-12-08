@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Loopfall">
+  <rect width="64" height="64" rx="14" fill="#23204a"/>
+  <path d="M12 44 Q32 54 52 44 L46 52 Q32 58 18 52 Z" fill="#6f8a5b"/>
+  <ellipse cx="32" cy="42" rx="20" ry="7" fill="#d9cfbf"/>
+  <path d="M22 38 l3 -14 l7 7 l7 -7 l3 14 Z" fill="#b8860b" stroke="#5a4000" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="14" r="4" fill="#c76a00"/>
+</svg>

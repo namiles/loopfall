@@ -1,0 +1,268 @@
+{
+  "blender": "5.3.0",
+  "ppu": 64,
+  "sprites": {
+    "beacon-idle": {
+      "collection": "A2_beacon_idle",
+      "file": "assets/sprites/beacon-idle.webp",
+      "width": 29,
+      "height": 60,
+      "anchor": {
+        "x": 14.8,
+        "y": 51.2
+      }
+    },
+    "beacon-ignite": {
+      "collection": "A2_beacon_ignite",
+      "file": "assets/sprites/beacon-ignite.webp",
+      "width": 29,
+      "height": 60,
+      "anchor": {
+        "x": 14.8,
+        "y": 51.2
+      }
+    },
+    "bird-flight": {
+      "collection": "A6_bird-flight",
+      "file": "assets/sprites/bird-flight.webp",
+      "width": 38,
+      "height": 38,
+      "anchor": {
+        "x": 19.3,
+        "y": 21.4
+      },
+      "frames": 6
+    },
+    "bird-perched": {
+      "collection": "A6_bird_perched",
+      "file": "assets/sprites/bird-perched.webp",
+      "width": 26,
+      "height": 23,
+      "anchor": {
+        "x": 14.1,
+        "y": 11.7
+      }
+    },
+    "bridge-forwarding": {
+      "collection": "A4_bridge_forwarding",
+      "file": "assets/sprites/bridge-forwarding.webp",
+      "width": 32,
+      "height": 29,
+      "anchor": {
+        "x": 16.0,
+        "y": 14.5
+      }
+    },
+    "bridge-idle": {
+      "collection": "A4_bridge_idle",
+      "file": "assets/sprites/bridge-idle.webp",
+      "width": 32,
+      "height": 29,
+      "anchor": {
+        "x": 16.0,
+        "y": 14.5
+      }
+    },
+    "bridge-snapping": {
+      "collection": "A4_bridge_snapping",
+      "file": "assets/sprites/bridge-snapping.webp",
+      "width": 32,
+      "height": 30,
+      "anchor": {
+        "x": 16.0,
+        "y": 16.0
+      }
+    },
+    "clouds-mid": {
+      "collection": "A9_clouds_mid",
+      "file": "assets/sprites/clouds-mid.webp",
+      "width": 768,
+      "height": 61,
+      "anchor": {
+        "x": 384.0,
+        "y": 88.6
+      }
+    },
+    "clouds-near": {
+      "collection": "A9_clouds_near",
+      "file": "assets/sprites/clouds-near.webp",
+      "width": 768,
+      "height": 41,
+      "anchor": {
+        "x": 384.0,
+        "y": 41.0
+      }
+    },
+    "crumble": {
+      "collection": "A8_crumble",
+      "file": "assets/sprites/crumble.webp",
+      "width": 157,
+      "height": 198,
+      "anchor": {
+        "x": 79.5,
+        "y": 54.3
+      },
+      "frames": 6
+    },
+    "gatehouse-lantern": {
+      "collection": "A3_gatehouse_lantern",
+      "file": "assets/sprites/gatehouse-lantern.webp",
+      "width": 52,
+      "height": 110,
+      "anchor": {
+        "x": 26.2,
+        "y": 97.7
+      }
+    },
+    "gatehouse-neutral": {
+      "collection": "A3_gatehouse_neutral",
+      "file": "assets/sprites/gatehouse-neutral.webp",
+      "width": 52,
+      "height": 85,
+      "anchor": {
+        "x": 26.2,
+        "y": 72.7
+      }
+    },
+    "gatehouse-pennant": {
+      "collection": "A3_gatehouse_pennant",
+      "file": "assets/sprites/gatehouse-pennant.webp",
+      "width": 62,
+      "height": 98,
+      "anchor": {
+        "x": 26.2,
+        "y": 85.7
+      }
+    },
+    "gatehouse-portcullis": {
+      "collection": "A3_gatehouse_portcullis",
+      "file": "assets/sprites/gatehouse-portcullis.webp",
+      "width": 52,
+      "height": 85,
+      "anchor": {
+        "x": 26.2,
+        "y": 72.7
+      }
+    },
+    "island-craggy-large": {
+      "collection": "A1_island_craggy_large",
+      "file": "assets/sprites/island-craggy-large.webp",
+      "width": 148,
+      "height": 145,
+      "anchor": {
+        "x": 74.2,
+        "y": 53.6
+      }
+    },
+    "island-craggy-large-dim": {
+      "collection": "A1_island_craggy_large_dim",
+      "file": "assets/sprites/island-craggy-large-dim.webp",
+      "width": 148,
+      "height": 145,
+      "anchor": {
+        "x": 74.2,
+        "y": 53.6
+      }
+    },
+    "island-craggy-small": {
+      "collection": "A1_island_craggy_small",
+      "file": "assets/sprites/island-craggy-small.webp",
+      "width": 117,
+      "height": 116,
+      "anchor": {
+        "x": 58.6,
+        "y": 42.8
+      }
+    },
+    "island-craggy-small-dim": {
+      "collection": "A1_island_craggy_small_dim",
+      "file": "assets/sprites/island-craggy-small-dim.webp",
+      "width": 117,
+      "height": 116,
+      "anchor": {
+        "x": 58.6,
+        "y": 42.8
+      }
+    },
+    "island-long-large": {
+      "collection": "A1_island_long_large",
+      "file": "assets/sprites/island-long-large.webp",
+      "width": 155,
+      "height": 150,
+      "anchor": {
+        "x": 77.7,
+        "y": 54.8
+      }
+    },
+    "island-long-large-dim": {
+      "collection": "A1_island_long_large_dim",
+      "file": "assets/sprites/island-long-large-dim.webp",
+      "width": 155,
+      "height": 150,
+      "anchor": {
+        "x": 77.7,
+        "y": 54.8
+      }
+    },
+    "island-long-small": {
+      "collection": "A1_island_long_small",
+      "file": "assets/sprites/island-long-small.webp",
+      "width": 123,
+      "height": 119,
+      "anchor": {
+        "x": 61.5,
+        "y": 43.6
+      }
+    },
+    "island-long-small-dim": {
+      "collection": "A1_island_long_small_dim",
+      "file": "assets/sprites/island-long-small-dim.webp",
+      "width": 123,
+      "height": 119,
+      "anchor": {
+        "x": 61.5,
+        "y": 43.6
+      }
+    },
+    "island-round-large": {
+      "collection": "A1_island_round_large",
+      "file": "assets/sprites/island-round-large.webp",
+      "width": 152,
+      "height": 148,
+      "anchor": {
+        "x": 74.7,
+        "y": 54.4
+      }
+    },
+    "island-round-large-dim": {
+      "collection": "A1_island_round_large_dim",
+      "file": "assets/sprites/island-round-large-dim.webp",
+      "width": 152,
+      "height": 148,
+      "anchor": {
+        "x": 74.7,
+        "y": 54.4
+      }
+    },
+    "island-round-small": {
+      "collection": "A1_island_round_small",
+      "file": "assets/sprites/island-round-small.webp",
+      "width": 121,
+      "height": 118,
+      "anchor": {
+        "x": 59.3,
+        "y": 43.3
+      }
+    },
+    "island-round-small-dim": {
+      "collection": "A1_island_round_small_dim",
+      "file": "assets/sprites/island-round-small-dim.webp",
+      "width": 121,
+      "height": 118,
+      "anchor": {
+        "x": 59.3,
+        "y": 43.3
+      }
+    }
+  }
+}

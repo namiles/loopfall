@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loopfall engine tests</title>
+  <script type="importmap">
+    { "imports": { "node:test": "./shim/node-test.js", "node:assert/strict": "./shim/node-assert.js" } }
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1.5rem; }
+    .pass { color: #1b6e3a; } .fail { color: #b3261e; }
+    pre { white-space: pre-wrap; margin: 0.25rem 0 0.75rem 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Loopfall engine tests (browser)</h1>
+  <p id="summary" role="status">Running…</p>
+  <ul id="failures"></ul>
+  <script type="module">
+    import { registered } from './shim/node-test.js';
+    const files = ['bridgeid', 'election', 'content', 'evaluate', 'consequences', 'feedback', 'state'];
+    const summary = document.getElementById('summary');
+    const list = document.getElementById('failures');
+    try {
+      for (const f of files) await import(`./${f}.test.js`);
+    } catch (e) {
+      summary.textContent = `Could not load the tests: ${e.message}`;
+      summary.className = 'fail';
+      throw e;
+    }
+    let pass = 0;
+    const failed = [];
+    for (const t of registered) {
+      try { await t.fn(); pass++; } catch (e) { failed.push({ name: t.name, message: e.message }); }
+    }
+    summary.textContent = `${registered.length} tests: ${pass} passed, ${failed.length} failed.`;
+    summary.className = failed.length ? 'fail' : 'pass';
+    for (const f of failed) {
+      const li = document.createElement('li');
+      li.className = 'fail';
+      li.append(f.name, Object.assign(document.createElement('pre'), { textContent: f.message }));
+      list.append(li);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1363 @@
+{
+  "schemaVersion": 1,
+  "costTable": {
+    "10M": 100,
+    "100M": 19,
+    "1G": 4,
+    "10G": 2
+  },
+  "sources": [
+    {
+      "id": "ieee-8021d-2004-17-vectors",
+      "title": "IEEE Std 802.1D-2004, Clause 17 (RSTP): spanning tree priority vectors",
+      "url": "TODO: confirm (task T009)",
+      "section": "TODO: confirm (candidate 17.5–17.6)",
+      "claim": "Bridge ID and priority-vector comparison; root port and designated port tie-break order",
+      "verifiedBy": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "ieee-8021d-2004-17-roles",
+      "title": "IEEE Std 802.1D-2004, Clause 17 (RSTP): port role assignment",
+      "url": "TODO: confirm (task T009)",
+      "section": "TODO: confirm (candidate 17.7)",
+      "claim": "Root, Designated and Alternate port roles",
+      "verifiedBy": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "ieee-8021d-1998-8-costs",
+      "title": "IEEE Std 802.1D-1998, Clause 8: Path Cost table",
+      "url": "TODO: confirm (task T009)",
+      "section": "TODO: confirm (candidate Table 8-5)",
+      "claim": "Short path-cost values 100 / 19 / 4 / 2",
+      "verifiedBy": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "ieee-8021d-2004-17-costs",
+      "title": "IEEE Std 802.1D-2004, Clause 17: recommended Port Path Cost values",
+      "url": "TODO: confirm (task T009)",
+      "section": "TODO: confirm",
+      "claim": "Long path-cost values (briefing note only)",
+      "verifiedBy": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "cisco-stp-catalyst",
+      "title": "Cisco, \"Understand and Configure Spanning Tree Protocol (STP) on Catalyst Switches\"",
+      "url": "TODO: confirm (task T009)",
+      "section": "n/a (secondary source)",
+      "claim": "Plain-language explanation of the election",
+      "verifiedBy": null,
+      "verifiedOn": null
+    }
+  ],
+  "templates": {
+    "headingCorrect": "Correct",
+    "headingIncorrect": "Not yet",
+    "headingRepeated": "(same answer as last time)",
+    "headingInvalid": "Almost ready to submit",
+    "headingContentError": "This round is unavailable",
+    "contentError": "This round's data failed its checks, so it cannot be graded. That is an authoring error, not a mistake of yours.",
+    "nextStep": "Change your choices marked Wrong and submit again.",
+    "rootPathCosts": "Root path costs: {costs}.",
+    "consequenceLoop": "Loop: {path}. Broadcast frames would circulate forever.",
+    "consequenceUnreachable": "{name} is unreachable: it has no open path to the root.",
+    "consequenceWorksButWrong": "This tree would work, but it isn't the one STP elects.",
+    "guidanceNoRoot": "Crown one island as the root before you submit.",
+    "guidanceMissingRootPort": "Mark one way home (root port) on each island that isn't the root. Still missing: {names}.",
+    "guidanceMissingRole": "Give every gate a role before you submit. Still open: {ports}.",
+    "guidanceTwoRootPorts": "Each island has exactly one way home. More than one root port is marked on: {names}.",
+    "loserBlocked": "The gate that closes is on {loserName}'s end.",
+    "loserRoot": "{loserName}'s end is its way home (Root).",
+    "rootPriorityFirst": "Priority is compared first and lower wins. {expectedPriority} beats {givenPriority} before the MACs are considered. So {expectedName} is the root.",
+    "rootMacNumeric": "The priorities tie at {priority}, so the MAC decides. Compare the whole MAC address from the left, not the last byte. {expectedName} ({expectedMac}) is lower than {givenName} ({givenMac}).",
+    "failureNewRoot": "After the fall, a new election starts. The lowest remaining Bridge ID wins: {expected} beats {given}. Position and distance from the old root don't matter.",
+    "rootPortCostNotHops": "{givenPath} {expectedPath} Root path cost adds costs; it doesn't count hops. So {bridgeName}'s way home is {expectedPort}.",
+    "rootPortSenderBid": "Both paths cost {cost}. Next, compare the sender's Bridge ID: {winner} beats {loser}. Your own port number only matters after that. So {bridgeName}'s way home is {expectedPort}.",
+    "rootPortSenderPid": "Same cost, same sender bridge. Compare the sender's Port ID: {sender} {winnerPid} beats {sender} {loserPid}, so your gate facing {sender} {winnerPid} is the way home. That is {bridgeName} {expectedPort}.",
+    "rootPortLocalPid": "Same cost, same sender and same sender port, so your own Port ID decides: {ownWinnerPid} beats {ownLoserPid}.",
+    "rootPortOnly": "{bridgeName} has only one link left toward the root, so gate {expectedPort} is its way home (root path cost {cost}).",
+    "designatedByCost": "On the {link} bridge, {winnerName}'s end offers root path cost {winnerCost} and {loserName}'s end offers {loserCost}. Lower cost wins, so {winnerName}'s end ({winnerPort}) is Designated and stays open. {loserSentence}",
+    "designatedByBid": "Both ends of the {link} bridge offer root path cost {cost}, so the tie goes to the lower Bridge ID. {winner} is lower than {loser}, so {winnerName}'s end is Designated and stays open. {loserSentence} Only one end of a link blocks.",
+    "designatedByPid": "Both ends of the {link} bridge tie on cost and Bridge ID, so the lower Port ID decides: {winnerPort} beats {loserPort}. {loserSentence}",
+    "oneEndBlocks": "Only one end of a link blocks. {winnerName}'s end is Designated. {loserSentence}",
+    "rootBridgeAllDesignated": "{rootName} is the root bridge, so every one of its ports is Designated: gate {port} must stay open.",
+    "failureUnblock": "It was blocked before the fall, but after a failure every role is elected again.",
+    "failureReelect": "Before the fall this gate was {previousRole}, but after a failure every role is elected again.",
+    "solutionRoot": "{name} is the root: it has the lowest Bridge ID ({bid}). {why}",
+    "solutionRootByPriority": "Priority is compared first, and {priority} is the lowest.",
+    "solutionRootByMac": "The priorities tie at {priority}, so the lowest MAC wins, compared as a whole number from the left.",
+    "solutionRootPort": "{bridgeName}'s way home is {port}, root path cost {cost}{why}.",
+    "solutionWhyOnly": " (its only link toward the root)",
+    "solutionWhyCost": " (the cheapest path; the next best costs {otherCost})",
+    "solutionWhyNoOther": " (any other path would have to come back through {bridgeName})",
+    "solutionWhySenderBid": " (both paths cost {cost}; sender Bridge ID tie-break: {winner} beats {loser})",
+    "solutionWhySenderPid": " (same cost and sender; sender Port ID tie-break: {winnerPid} beats {loserPid})",
+    "solutionWhyLocalPid": " (everything else ties, so its own Port ID decides)",
+    "solutionLink": "{link} bridge: {winnerName}'s end {winnerPort} is Designated{why}; {loserName}'s end {loserPort} is {loserRole}.",
+    "solutionWhyRootBridge": " (every port on the root bridge is Designated)",
+    "solutionWhyLinkCost": " (root path cost {winnerCost} beats {loserCost})",
+    "solutionWhyLinkBid": " (both ends cost {cost}; Bridge ID tie-break: {winner} beats {loser})",
+    "solutionWhyLinkPid": " (same cost and Bridge ID; Port ID tie-break: {winnerPort} beats {loserPort})"
+  },
+  "levels": [
+    {
+      "id": "L1",
+      "title": "Crown the Root",
+      "outcome": "LO1",
+      "phase": "root",
+      "briefing": {
+        "text": [
+          "Welcome, Warden. Each floating island is a switch, which Spanning Tree calls a bridge. Rope bridges between islands are links. If the links form a loop, broadcast frames circle forever and a storm rises. The Spanning Tree Protocol (STP) prevents this by electing one tree that reaches every island exactly once.",
+          "Step 1: crown the root. Every island has a Bridge ID: a priority (a multiple of 4096, default 32768) followed by its MAC address. Lowest wins. Compare the priorities first. Only if they tie, compare the MAC addresses as whole numbers, reading from the left.",
+          "What this game models: the settled (converged) result of the IEEE 802.1D election. It assumes point-to-point links only, one VLAN (so the system ID extension is ignored), one cost per link that applies in both directions, and a network that has already converged. It does not model timers, the listening and learning states, shared segments or Backup ports."
+        ],
+        "example": {
+          "text": "Pike has Bridge ID 8192 · 02:00:00:00:00:99 and Quay has 32768 · 02:00:00:00:00:01. Pike is the root: 8192 is lower than 32768, so Quay's lower MAC never comes into it.",
+          "topology": {
+            "bridges": [
+              {
+                "id": "pike",
+                "name": "Pike",
+                "priority": 8192,
+                "mac": "02:00:00:00:00:99",
+                "pos": {
+                  "x": 0,
+                  "y": 0
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "quay",
+                "name": "Quay",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:01",
+                "pos": {
+                  "x": 1,
+                  "y": 0
+                },
+                "art": "island-1"
+              }
+            ],
+            "links": [
+              {
+                "id": "pq",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "pike",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "quay",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "sourceIds": []
+      },
+      "rounds": [
+        {
+          "id": "L1-R1",
+          "title": "Three Priorities",
+          "topology": {
+            "bridges": [
+              {
+                "id": "aerie",
+                "name": "Aerie",
+                "priority": 61440,
+                "mac": "02:00:00:00:00:01",
+                "pos": {
+                  "x": 0,
+                  "y": 1
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "cinder",
+                "name": "Cinder",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:05",
+                "pos": {
+                  "x": 1.5,
+                  "y": 0
+                },
+                "art": "island-3"
+              },
+              {
+                "id": "bastion",
+                "name": "Bastion",
+                "priority": 4096,
+                "mac": "02:00:00:00:00:09",
+                "pos": {
+                  "x": 3,
+                  "y": 1
+                },
+                "art": "island-2"
+              }
+            ],
+            "links": [
+              {
+                "id": "ac",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "cb",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              }
+            ]
+          },
+          "failure": null,
+          "locked": {},
+          "hints": [
+            "Method: compare every island's priority first. Lower wins. Look at the MAC only if two priorities tie.",
+            "Worked step: the priorities are 61440, 32768 and 4096. Only one of them is lowest, so the MACs don't decide this round."
+          ]
+        },
+        {
+          "id": "L1-R2",
+          "title": "Equal Banners",
+          "topology": {
+            "bridges": [
+              {
+                "id": "aerie",
+                "name": "Aerie",
+                "priority": 32768,
+                "mac": "02:00:00:00:1a:00",
+                "pos": {
+                  "x": 1,
+                  "y": 0
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "bastion",
+                "name": "Bastion",
+                "priority": 32768,
+                "mac": "02:00:00:00:a0:00",
+                "pos": {
+                  "x": 2,
+                  "y": 1.4
+                },
+                "art": "island-2"
+              },
+              {
+                "id": "cinder",
+                "name": "Cinder",
+                "priority": 32768,
+                "mac": "02:00:00:00:0f:ff",
+                "pos": {
+                  "x": 0,
+                  "y": 1.4
+                },
+                "art": "island-3"
+              }
+            ],
+            "links": [
+              {
+                "id": "ab",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "ac",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "bc",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                }
+              }
+            ]
+          },
+          "failure": null,
+          "locked": {},
+          "hints": [
+            "Method: all three priorities are 32768, so the MAC decides. Read each MAC as one 48-bit number, from the left.",
+            "Worked step: the MACs first differ in the fifth octet: 1a, a0 and 0f. As numbers, 0f is the smallest, whatever the last octet says."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Find the Way Home",
+      "outcome": "LO2",
+      "phase": "rootPorts",
+      "briefing": {
+        "text": [
+          "Step 2: every island except the root picks one way home, its root port. Each link has a cost set by its speed: 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2. An island's root path cost is the sum of the link costs along its cheapest path to the root. Add costs; don't count hops.",
+          "If two paths cost the same, compare in this order: the Bridge ID of the island at the other end (the sender), then the sender's Port ID, then your own Port ID. A Port ID is a port priority (a multiple of 16, default 128) followed by the port number, written like 128.2. Lower wins.",
+          "These are the 802.1D-1998 short cost values, which many switches still show. Newer standards and some platforms use long values (for example 20,000 for 1 Gb/s); the election works the same way.",
+          "The root is already crowned in this level. Mark one root port on every other island."
+        ],
+        "example": {
+          "text": "Reed can reach the root Pike directly over a 10 Mb/s link (cost 100), or through Quay over two 1 Gb/s links (4 + 4 = 8). Reed's way home is the port toward Quay, because 8 is cheaper than 100.",
+          "topology": {
+            "bridges": [
+              {
+                "id": "pike",
+                "name": "Pike",
+                "priority": 4096,
+                "mac": "02:00:00:00:00:99",
+                "pos": {
+                  "x": 0,
+                  "y": 0
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "quay",
+                "name": "Quay",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:01",
+                "pos": {
+                  "x": 1,
+                  "y": 0
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "reed",
+                "name": "Reed",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:02",
+                "pos": {
+                  "x": 0.5,
+                  "y": 1
+                },
+                "art": "island-1"
+              }
+            ],
+            "links": [
+              {
+                "id": "pr",
+                "speed": "10M",
+                "cost": 100,
+                "a": {
+                  "bridge": "pike",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "reed",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "pq",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "pike",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "quay",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "qr",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "quay",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "reed",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "sourceIds": []
+      },
+      "rounds": [
+        {
+          "id": "L2-R1",
+          "title": "The Long Way Round",
+          "topology": {
+            "bridges": [
+              {
+                "id": "aerie",
+                "name": "Aerie",
+                "priority": 4096,
+                "mac": "02:00:00:00:00:0a",
+                "pos": {
+                  "x": 1,
+                  "y": 0
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "bastion",
+                "name": "Bastion",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:0b",
+                "pos": {
+                  "x": 2,
+                  "y": 1.4
+                },
+                "art": "island-2"
+              },
+              {
+                "id": "cinder",
+                "name": "Cinder",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:0c",
+                "pos": {
+                  "x": 0,
+                  "y": 1.4
+                },
+                "art": "island-3"
+              }
+            ],
+            "links": [
+              {
+                "id": "ab",
+                "speed": "100M",
+                "cost": 19,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "ac",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "bc",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                }
+              }
+            ]
+          },
+          "failure": null,
+          "locked": {
+            "root": "aerie"
+          },
+          "hints": [
+            "Method: for each island, add up the link costs along every path to the root. The cheapest total is its way home. Count costs, not hops.",
+            "Worked step: Bastion's direct bridge to Aerie costs 19. Its path through Cinder costs 4 + 4 = 8."
+          ]
+        },
+        {
+          "id": "L2-R2",
+          "title": "Two Roads to Ridge",
+          "topology": {
+            "bridges": [
+              {
+                "id": "ridge",
+                "name": "Ridge",
+                "priority": 4096,
+                "mac": "02:00:00:00:00:0e",
+                "pos": {
+                  "x": 1,
+                  "y": 0
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "bastion",
+                "name": "Bastion",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:0b",
+                "pos": {
+                  "x": 2,
+                  "y": 1
+                },
+                "art": "island-2"
+              },
+              {
+                "id": "cinder",
+                "name": "Cinder",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:0c",
+                "pos": {
+                  "x": 0,
+                  "y": 1
+                },
+                "art": "island-3"
+              },
+              {
+                "id": "drift",
+                "name": "Drift",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:0d",
+                "pos": {
+                  "x": 1,
+                  "y": 2
+                },
+                "art": "island-1"
+              }
+            ],
+            "links": [
+              {
+                "id": "rb",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "ridge",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "rc",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "ridge",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "dc",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "drift",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                }
+              },
+              {
+                "id": "db",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "drift",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                }
+              }
+            ]
+          },
+          "failure": null,
+          "locked": {
+            "root": "ridge"
+          },
+          "hints": [
+            "Method: when two paths home cost the same, compare the Bridge ID of the island at the other end (the sender) before anything else.",
+            "Worked step: Drift reaches Ridge for 8 through Cinder and for 8 through Bastion. Compare Bastion's and Cinder's Bridge IDs."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Raise the Gates",
+      "outcome": "LO3",
+      "phase": "roles",
+      "briefing": {
+        "text": [
+          "Step 3: every gate gets a role. Each link has exactly one Designated end, which speaks for that link and stays open. The Designated end is the one whose island has the lower root path cost. If both ends tie, the lower Bridge ID wins, then the lower Port ID. Every port on the root bridge is Designated.",
+          "An island's root port (its way home) stays open too. Every other gate is Blocked: it closes so no loop can form. RSTP calls this an Alternate port. A blocked gate still hears BPDUs, the messenger birds; it just doesn't forward frames.",
+          "Only one end of a link ever blocks. Set a role for every gate, then submit."
+        ],
+        "example": {
+          "text": "Quay and Reed both have root path cost 4, and a bridge joins them. Their priorities tie at 32768, and Quay's MAC (…:01) is lower than Reed's (…:02). So Quay's end of that bridge is Designated and Reed's end is Blocked.",
+          "topology": {
+            "bridges": [
+              {
+                "id": "pike",
+                "name": "Pike",
+                "priority": 4096,
+                "mac": "02:00:00:00:00:99",
+                "pos": {
+                  "x": 0.5,
+                  "y": 0
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "quay",
+                "name": "Quay",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:01",
+                "pos": {
+                  "x": 0,
+                  "y": 1
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "reed",
+                "name": "Reed",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:02",
+                "pos": {
+                  "x": 1,
+                  "y": 1
+                },
+                "art": "island-1"
+              }
+            ],
+            "links": [
+              {
+                "id": "pq",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "pike",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "quay",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "pr",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "pike",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "reed",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "qr",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "quay",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "reed",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "sourceIds": []
+      },
+      "rounds": [
+        {
+          "id": "L3-R1",
+          "title": "The Triangle",
+          "topology": {
+            "bridges": [
+              {
+                "id": "aerie",
+                "name": "Aerie",
+                "priority": 4096,
+                "mac": "02:00:00:00:00:0a",
+                "pos": {
+                  "x": 1,
+                  "y": 0
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "bastion",
+                "name": "Bastion",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:0b",
+                "pos": {
+                  "x": 2,
+                  "y": 1.4
+                },
+                "art": "island-2"
+              },
+              {
+                "id": "cinder",
+                "name": "Cinder",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:0c",
+                "pos": {
+                  "x": 0,
+                  "y": 1.4
+                },
+                "art": "island-3"
+              }
+            ],
+            "links": [
+              {
+                "id": "ab",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "ac",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "bc",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                }
+              }
+            ]
+          },
+          "failure": null,
+          "locked": {
+            "root": "aerie"
+          },
+          "hints": [
+            "Method: first mark each island's way home. Then, on each bridge, the end with the lower root path cost is Designated; if both ends tie, the lower Bridge ID wins. Any other gate blocks.",
+            "Worked step: on the Bastion–Cinder bridge both ends have root path cost 4. Compare Bastion's and Cinder's Bridge IDs."
+          ]
+        },
+        {
+          "id": "L3-R2",
+          "title": "Twin Bridges",
+          "topology": {
+            "bridges": [
+              {
+                "id": "aerie",
+                "name": "Aerie",
+                "priority": 4096,
+                "mac": "02:00:00:00:00:0a",
+                "pos": {
+                  "x": 0,
+                  "y": 0.6
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "bastion",
+                "name": "Bastion",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:0b",
+                "pos": {
+                  "x": 2.4,
+                  "y": 0.6
+                },
+                "art": "island-2"
+              }
+            ],
+            "links": [
+              {
+                "id": "p1",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                }
+              },
+              {
+                "id": "p2",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              }
+            ]
+          },
+          "failure": null,
+          "locked": {
+            "root": "aerie"
+          },
+          "hints": [
+            "Method: two bridges join the same two islands. For Bastion's way home, the cost and the sender tie, so compare the sender's Port ID: the gate on Aerie's side.",
+            "Worked step: one of Bastion's gates faces Aerie 128.1 and the other faces Aerie 128.2. Which sender Port ID is lower?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Loopfall",
+      "outcome": "LO4",
+      "phase": "failure",
+      "briefing": {
+        "text": [
+          "Step 4: when a bridge snaps or an island falls, the election runs again from the start on whatever is left. Old roles don't carry over: a gate that was blocked may now be someone's only way home, and if the root falls, a new root is crowned by the same rule as before.",
+          "You'll see the old tree first, then the failure. Then every role is cleared. Crown the root and set every remaining gate."
+        ],
+        "example": {
+          "text": "Pike was root, with Quay and Reed below it. If Pike falls, the new root is whichever of Quay and Reed has the lower Bridge ID: Quay (32768 · …:01) beats Reed (32768 · …:02). Being close to the old root counts for nothing.",
+          "topology": {
+            "bridges": [
+              {
+                "id": "quay",
+                "name": "Quay",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:01",
+                "pos": {
+                  "x": 0,
+                  "y": 0
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "reed",
+                "name": "Reed",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:02",
+                "pos": {
+                  "x": 1,
+                  "y": 0
+                },
+                "art": "island-1"
+              }
+            ],
+            "links": [
+              {
+                "id": "qr",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "quay",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "reed",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "sourceIds": []
+      },
+      "rounds": [
+        {
+          "id": "L4-R1",
+          "title": "The Snapped Bridge",
+          "topology": {
+            "bridges": [
+              {
+                "id": "aerie",
+                "name": "Aerie",
+                "priority": 4096,
+                "mac": "02:00:00:00:00:0a",
+                "pos": {
+                  "x": 1,
+                  "y": 0
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "bastion",
+                "name": "Bastion",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:0b",
+                "pos": {
+                  "x": 2,
+                  "y": 1.4
+                },
+                "art": "island-2"
+              },
+              {
+                "id": "cinder",
+                "name": "Cinder",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:0c",
+                "pos": {
+                  "x": 0,
+                  "y": 1.4
+                },
+                "art": "island-3"
+              }
+            ],
+            "links": [
+              {
+                "id": "ab",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "ac",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "bc",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                }
+              }
+            ]
+          },
+          "failure": {
+            "links": [
+              "ac"
+            ]
+          },
+          "locked": {},
+          "hints": [
+            "Method: the Aerie–Cinder bridge is gone. Run the whole election again on what is left. Don't keep the old roles.",
+            "Worked step: Cinder's only path home now goes through Bastion: 4 + 4 = 8. Its gate toward Bastion becomes its way home."
+          ]
+        },
+        {
+          "id": "L4-R2",
+          "title": "The Fall of Aerie",
+          "topology": {
+            "bridges": [
+              {
+                "id": "aerie",
+                "name": "Aerie",
+                "priority": 4096,
+                "mac": "02:00:00:00:00:0a",
+                "pos": {
+                  "x": 1,
+                  "y": 0
+                },
+                "art": "island-1"
+              },
+              {
+                "id": "bastion",
+                "name": "Bastion",
+                "priority": 8192,
+                "mac": "02:00:00:00:00:0b",
+                "pos": {
+                  "x": 1,
+                  "y": 2
+                },
+                "art": "island-2"
+              },
+              {
+                "id": "cinder",
+                "name": "Cinder",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:0c",
+                "pos": {
+                  "x": 0,
+                  "y": 1
+                },
+                "art": "island-3"
+              },
+              {
+                "id": "drift",
+                "name": "Drift",
+                "priority": 32768,
+                "mac": "02:00:00:00:00:0d",
+                "pos": {
+                  "x": 2,
+                  "y": 1
+                },
+                "art": "island-1"
+              }
+            ],
+            "links": [
+              {
+                "id": "ac",
+                "speed": "10G",
+                "cost": 2,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                },
+                "b": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "ad",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "aerie",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "drift",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "cb",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 1
+                  }
+                }
+              },
+              {
+                "id": "db",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "drift",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                },
+                "b": {
+                  "bridge": "bastion",
+                  "port": {
+                    "priority": 128,
+                    "number": 2
+                  }
+                }
+              },
+              {
+                "id": "cd",
+                "speed": "1G",
+                "cost": 4,
+                "a": {
+                  "bridge": "cinder",
+                  "port": {
+                    "priority": 128,
+                    "number": 3
+                  }
+                },
+                "b": {
+                  "bridge": "drift",
+                  "port": {
+                    "priority": 128,
+                    "number": 3
+                  }
+                }
+              }
+            ]
+          },
+          "failure": {
+            "bridges": [
+              "aerie"
+            ]
+          },
+          "locked": {},
+          "hints": [
+            "Method: the root itself has fallen. Start again at step 1: crown the island with the lowest remaining Bridge ID, then rebuild every role.",
+            "Worked step: the remaining priorities are 8192, 32768 and 32768. Distance from the old root doesn't matter."
+          ]
+        }
+      ]
+    }
+  ]
+}

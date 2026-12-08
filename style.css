@@ -1,0 +1,205 @@
+/* Loopfall: layout, role shapes and colours, focus, reduced motion, narrow layout. */
+:root {
+  --sky-deep: #23204a;
+  --sky-soft: #4b4486;
+  --lilac: #c9c0ee;
+  --paper: #f7f4ec;
+  --ink: #1f1d2b;
+  --muted: #5c5870;
+  --stone: #d9cfbf;
+  --moss: #6f8a5b;
+  --root-gold: #b8860b;      /* root beacon */
+  --port-amber: #c76a00;     /* root-port lantern */
+  --designated-teal: #00796b;/* designated pennant */
+  --blocked-slate: #4a5563;  /* blocked portcullis */
+  --storm: #6a4c93;
+  --wrong: #b3261e;
+  --focus: #1b5fd6;
+  --font-values: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-title: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sky-deep) 0, var(--sky-soft) 220px, var(--lilac) 520px, var(--paper) 900px) fixed;
+  min-height: 100vh;
+  line-height: 1.45;
+}
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+svg :focus-visible { outline: none; }
+svg .island:focus-visible .island-body, svg .gate:focus-visible .gate-hit { stroke: var(--focus); stroke-width: 4; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.value { font-family: var(--font-values); font-size: 0.92em; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.5rem 1rem; padding: 0.5rem 1rem; color: #fff;
+}
+.brand { margin: 0; font-family: var(--font-title); font-size: 1.6rem; }
+.brand .logo { display: block; height: 40px; width: auto; color: #fff; }
+.toolbar-inner { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.toolbar-inner .muted { color: #e7e2ff; }
+
+button {
+  font: inherit; padding: 0.45rem 0.9rem; border-radius: 6px; border: 2px solid var(--ink);
+  background: #fff; color: var(--ink); cursor: pointer; min-height: 40px;
+}
+button.primary { background: var(--ink); color: #fff; }
+button.danger { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+main { padding: 0 1rem 1rem; max-width: 1400px; margin: 0 auto; }
+.panel {
+  background: var(--paper); border-radius: 10px; padding: 1.25rem 1.5rem; max-width: 60rem; margin: 1rem auto;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.18);
+}
+.panel h2, .round-head h2 { font-family: var(--font-title); margin-top: 0; }
+.example { border-left: 4px solid var(--designated-teal); padding: 0.25rem 1rem; background: #eef6f3; margin: 1rem 0; }
+.error { border-top: 6px solid var(--wrong); }
+
+/* Round layout: map about 60%, Ledger and help beside it, feedback below, actions always visible. */
+.round { background: var(--paper); border-radius: 10px; padding: 0.75rem 1rem 0; margin-top: 0.5rem; box-shadow: 0 4px 18px rgb(0 0 0 / 0.18); }
+.round-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.5rem; }
+.round-head h2 { font-size: 1.3rem; margin: 0; }
+.task { margin: 0.25rem 0; }
+.prefall { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+.prefall p { margin: 0.25rem 0; }
+.play { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; align-items: start; }
+.play.map-hidden { grid-template-columns: minmax(0, 1fr); }
+.board-wrap { background: linear-gradient(180deg, #e7e3f8, #f5f2ea); border-radius: 8px; }
+.board { width: 100%; height: auto; max-height: 52vh; display: block; }
+.side { display: grid; gap: 0.75rem; }
+
+.feedback { border-top: 2px solid var(--stone); margin-top: 0.5rem; padding: 0.25rem 0 0.25rem; }
+.feedback h2 { font-size: 1.1rem; margin: 0.25rem 0; }
+.feedback.correct h2::before { content: "✓ "; color: var(--designated-teal); }
+.feedback.incorrect h2::before { content: "✗ "; color: var(--wrong); }
+.feedback.invalid-input h2::before { content: "! "; color: var(--port-amber); }
+.feedback p, .feedback ul { margin: 0.25rem 0; }
+.consequences li { font-weight: 600; }
+.steps li { margin: 0.15rem 0; }
+
+.actions {
+  position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.5rem;
+  padding: 0.6rem 0; background: var(--paper); border-top: 2px solid var(--stone);
+}
+
+/* Ledger */
+.ledger-wrap { display: grid; gap: 0.5rem; }
+.crown-field { border: 1px solid var(--stone); border-radius: 6px; margin: 0; padding: 0.25rem 0.75rem 0.5rem; }
+.crown-field legend { font-weight: 600; }
+.crown-option { display: block; padding: 0.1rem 0; }
+.table-scroll { max-height: 38vh; overflow: auto; border: 1px solid var(--stone); border-radius: 6px; }
+.ledger { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.ledger caption { text-align: left; font-weight: 600; padding: 0.35rem 0.5rem; }
+.ledger th, .ledger td { border-top: 1px solid var(--stone); padding: 0.3rem 0.45rem; text-align: left; vertical-align: top; }
+.ledger thead th { position: sticky; top: 0; background: var(--paper); }
+.ledger tr.wrong td, .ledger tr.wrong th { background: #fbe9e7; }
+.ledger .island-row th { background: #ece6d8; border-top: 2px solid var(--stone); }
+.wrong-text { color: var(--wrong); font-weight: 700; }
+select { font: inherit; padding: 0.2rem; min-height: 34px; }
+
+.help { background: #fff8e6; border: 1px solid #e8d7a8; border-radius: 6px; padding: 0.5rem 0.75rem; }
+.help h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+
+.summary table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+.summary th, .summary td { border-top: 1px solid var(--stone); padding: 0.35rem 0.5rem; text-align: left; }
+.summary caption { text-align: left; color: var(--muted); }
+
+dialog { border: none; border-radius: 10px; padding: 1.25rem 1.5rem; max-width: 28rem; }
+dialog::backdrop { background: rgb(20 16 40 / 0.55); }
+.dialog-actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
+
+/* Board (schematic). Roles always have a shape and a text label as well as a colour. */
+.board text { font-family: var(--font-body); fill: var(--ink); paint-order: stroke; stroke: #f5f2ea; stroke-width: 4px; stroke-linejoin: round; }
+.board .value, .board .link-label, .board .gate-label { font-family: var(--font-values); font-size: 12px; }
+.board .island-name { font-family: var(--font-title); font-size: 16px; font-weight: 700; stroke: none; fill: #1f1d2b; }
+.board .status-label { font-size: 12px; font-weight: 700; }
+.board .root-label { font-size: 11px; stroke: none; fill: #5a4000; }
+.board .storm-label { fill: var(--storm); }
+.island-body { fill: var(--stone); stroke: var(--moss); stroke-width: 4; }
+.island[role="button"] { cursor: pointer; }
+.island.crowned .island-body { stroke: var(--root-gold); stroke-width: 6; }
+.crown { fill: var(--root-gold); stroke: #5a4000; stroke-width: 1.5; }
+.island.dark .island-body { fill: #9a96a6; stroke: #6b6780; }
+.island.dark { opacity: 0.6; }
+.island.fallen .island-body { fill: none; stroke: #8d8a99; stroke-dasharray: 6 5; }
+.link line { stroke: #7b6f5c; stroke-width: 5; stroke-linecap: round; }
+.link.forwarding line { stroke: var(--root-gold); stroke-width: 8; }
+.link.fallen line { stroke: #a9a6b4; stroke-dasharray: 8 8; stroke-width: 3; }
+.link.storm line { stroke: var(--storm); stroke-width: 9; stroke-dasharray: 14 6; }
+.gate { cursor: default; }
+.gate[role="button"] { cursor: pointer; }
+.gate-hit { fill: #ffffff; stroke: #7b6f5c; stroke-width: 1.5; }
+.gate-shape.role-none { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 3 2; }
+.gate-shape.role-root { fill: var(--port-amber); stroke: #5a3000; stroke-width: 1.5; }
+.gate-shape.role-designated { fill: var(--designated-teal); stroke: #003d36; stroke-width: 2; }
+.gate-shape.role-blocked rect { fill: var(--blocked-slate); }
+.gate-shape.role-blocked line { stroke: #e9ecef; stroke-width: 2; }
+.wrong-ring { fill: none; stroke: var(--wrong); stroke-width: 3; stroke-dasharray: 5 3; }
+.board .wrong-text { fill: var(--wrong); }
+
+/* Motion: short, never blocking, and off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .lit .link.forwarding line { animation: glow 1.2s ease-out 1; }
+  .link.storm line { animation: storm 1.4s linear 1; }
+  @keyframes glow { from { stroke-width: 2; opacity: 0.4; } to { stroke-width: 8; opacity: 1; } }
+  @keyframes storm { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -80; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Narrow windows: the Ledger leads; the map is optional; actions stay visible. */
+@media (max-width: 719px) {
+  main { padding: 0 0.5rem 0.5rem; }
+  .play { grid-template-columns: minmax(0, 1fr); }
+  .board { max-height: 40vh; }
+  .table-scroll { max-height: 45vh; }
+  .ledger { font-size: 0.85rem; }
+  .actions button { flex: 1 1 auto; padding: 0.4rem 0.5rem; }
+  .round-head h2 { font-size: 1.1rem; }
+}
+
+/* Illustrated view (T069): sprites carry the look; hit areas stay invisible but focusable. */
+.board-wrap.illustrated {
+  background:
+    url("./assets/sprites/clouds-near.webp") repeat-x 0 92% / 768px auto,
+    url("./assets/sprites/clouds-mid.webp") repeat-x 0 18% / 768px auto,
+    linear-gradient(180deg, #2c2860 0%, #5b5299 45%, #a99fd8 80%, #d9d1f3 100%);
+}
+.board.illustrated { max-height: 70vh; }
+.board.illustrated .island-body, .board.illustrated .gate-hit { fill: transparent; stroke: none; }
+.board.illustrated .island.crowned .island-body { stroke: none; }
+.board.illustrated .island.dark { opacity: 1; }
+.board.illustrated .island.dark .island-sprite { opacity: 0.8; }
+.board.illustrated .island.fallen .island-sprite { opacity: 0.4; }
+.board.illustrated .link.fallen .rope { opacity: 0.55; }
+.board.illustrated .storm-line { stroke: var(--storm); stroke-width: 7; stroke-dasharray: 14 6; stroke-linecap: round; opacity: 0.9; }
+.board.illustrated .wrong-ring { stroke-width: 3.5; }
+.board.illustrated .island-name, .board.illustrated .root-label { fill: #1f1d2b; paint-order: stroke; stroke: #f5f2ea; stroke-width: 4px; }
+.board.illustrated .value, .board.illustrated .gate-label, .board.illustrated .link-label, .board.illustrated .status-label { paint-order: stroke; stroke: #f5f2ea; stroke-width: 3.5px; stroke-linejoin: round; }
+.board.illustrated .gate-sprite, .board.illustrated .island-sprite, .board.illustrated .beacon { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .board-wrap.illustrated { animation: drift 160s linear infinite; }
+  .board.illustrated .island-sprite { animation: bob 3.6s ease-in-out infinite alternate; }
+  .board.illustrated .storm-line { animation: storm 1.4s linear 1; }
+  @keyframes drift { from { background-position: 0 92%, 0 18%, 0 0; } to { background-position: -768px 92%, -384px 18%, 0 0; } }
+  @keyframes bob { from { transform: translateY(-1px); } to { transform: translateY(1px); } }
+}
+/* The illustrated map's viewBox is wider, so its text is set larger to land near the schematic's on-screen size. */
+.board.illustrated .value, .board.illustrated .link-label, .board.illustrated .gate-label, .board.illustrated .status-label { font-size: 14px; }
+.board.illustrated .island-name { font-size: 19px; }
+.board.illustrated .root-label { font-size: 13px; }
+.board.illustrated .island:focus-visible .island-body, .board.illustrated .gate:focus-visible .gate-hit { stroke: #ffffff; stroke-width: 5; }

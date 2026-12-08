@@ -1,0 +1,13 @@
+.DS_Store
+
+# Local agent session files and secrets
+.claude/settings.local.json
+.claude/*.local.md
+.env*
+*.log
+
+# Local development caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/

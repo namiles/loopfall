@@ -1,72 +1,105 @@
-> **Editor note — personalize, then remove this note.**
-> This is the input to the **constitution** step. Replace the bracketed fields,
-> keep the principles you intend to enforce, and agree on any changes with your
-> group. Each principle includes evidence: your agent should know how to check it.
-> Read the lab guide before running commands. A completed example is available
-> in `WORKSHOP/LAB/Examples/PrefixQuest/` in the workshop repository.
+# Loopfall · Project constitution
 
-# [GAME NAME] · Project constitution
+**Purpose:** help network learners practice **Spanning Tree Protocol (STP) elections**, meaning how switches pick one root bridge and then decide which ports forward and which block. The player does this by **crowning the root island and setting every bridge gate** in a sky archipelago where loops can fall apart.
 
-**Purpose:** help [TARGET LEARNER] practice [ONE NETWORKING SKILL] through [CORE PLAYER ACTION].
-
-**First release:** one core mechanic, three short levels, a browser, and a 60-minute workshop build. Change this budget only by updating the agreed scope.
+**First release:** one core mechanic (assign the spanning-tree outcome for a small topology), **four levels of two rounds each**, played in a desktop browser. There is no fixed time budget. Scope changes only through an agreed update to this constitution and the specification.
 
 ## C1 · Technical truth is a release requirement
 
-The game must never reward a technically incorrect answer. Grading must be reproducible from a documented rule and the challenge inputs. Unsupported or ambiguous content is an authoring error: show an explanation that the challenge is unavailable and prevent grading it.
+The game must never reward a technically incorrect spanning tree. Grading must be reproducible from a documented rule and the round's topology. Content that is unsupported or ambiguous is an authoring error. Such a round shows an explanation that it is unavailable and cannot be graded.
 
-Document the model being taught: [PROTOCOL/VENDOR CONTEXT, ASSUMPTIONS, AND IMPORTANT EXCLUSIONS]. Simplifications must appear in the briefing and README wherever they affect what the player can conclude. Fictional worlds and animations may illustrate a rule; they must not change it.
+**The model being taught:** the converged (stable) result of the IEEE 802.1D spanning tree election, in this order:
 
-**Evidence:** hand-checked correct, incorrect, and boundary cases; a source link and section for each networking rule; review of all shipped briefings and explanations. Expected results are recorded independently of the implementation under test.
+1. The root bridge is the one with the lowest Bridge ID (priority, then MAC address).
+2. Each non-root bridge has one root port. It is chosen by lowest root path cost, then lowest sender Bridge ID, then lowest sender Port ID, then lowest local Port ID.
+3. On each link, one end is designated. It is chosen by lowest root path cost, then lowest Bridge ID, then lowest Port ID.
+4. Every other port blocks. RSTP calls these blocked ports *Alternate*.
+
+**Main simplifications:**
+- Point-to-point links only.
+- One VLAN, so the system ID extension is ignored.
+- Each link has a single cost that applies in both directions.
+- No timers, port states during convergence (listening/learning), or BPDU timing are modelled.
+- No shared segments (hubs), so no Backup ports.
+
+These simplifications must appear in the first briefing and the README wherever they affect what the player can conclude.
+
+**The fantasy world illustrates the rules; it never changes them.** Islands, bridges, messenger birds and storms are a picture of the election. If an animation and the evaluator disagree, the evaluator is right and the animation is a bug.
+
+**Evidence:**
+- Expected results for correct, plausible-wrong and boundary cases are worked out by hand and recorded separately from the code being tested.
+- Each election rule has a source and section.
+- Every shipped briefing and explanation has been reviewed against those sources.
+- Optional: one shipped topology is confirmed on a real or virtual switch, with the output kept.
 
 ## C2 · Every round teaches through a decision
 
-The player's main action must exercise the target skill. Introduce a concept before testing it, and show the values needed to reason about the answer. A wrong answer explains the specific mistake and gives the player a useful next step. A correct answer explains why it works.
+The player's main action is the election itself: choose a root bridge, a root port or a port role. Introduce each step of the election before testing it, and keep every value needed to decide on screen (priorities, MAC addresses, link costs, Port IDs).
 
-Use this learning sequence: [FOUNDATION] → [APPLICATION] → [TRANSFER OR EDGE CASE]. Hints reveal a method first, then a worked step. Worked solutions are available when a learner is stuck; viewing one is recorded as assistance, never as independent mastery.
+A wrong answer explains which step of the election the player got wrong, using the actual values, and gives a useful next step. A correct answer explains why it works, again using the values.
 
-**Evidence:** a teammate can connect each player action to a learning outcome and describe what they learned from a deliberately wrong choice.
+**Learning sequence:** crown the root (foundation) → find each bridge's way home (application) → raise the gates on the full tree (application) → rebuild after a bridge or island falls (transfer).
+
+Hints reveal a method first, then a worked step. A worked solution is available when a learner is stuck. Viewing one is recorded as assistance, never as independent mastery.
+
+**Evidence:** a teammate can connect each player action to a learning outcome, and can describe what they learned from a deliberately wrong choice.
 
 ## C3 · Progress is honest and retry is safe
 
-A round completes only on a valid, correct submission. Incorrect answers keep the challenge available. Empty or malformed submissions give input guidance without counting as a wrong attempt. Repeated Submit actions cannot award progress twice.
+A round completes only on a valid, correct submission. A wrong answer keeps the round available. An incomplete or malformed submission (for example, a port left without a role) gets input guidance and does not count as an attempt. Pressing Submit again cannot award progress twice.
 
-No lives, countdown, or speed bonus in this first version. Hints and retries have no penalty. Show completed rounds, attempts, and assistance separately; completion is not proof of independent mastery. The specification must say exactly what advances a round, finishes a level, and resets a session.
+In this version there are **no lives, countdown or speed bonus**. Hints and retries carry no penalty. Completed rounds, attempts and assistance are shown separately, because completing a round is not proof of independent mastery.
 
-**Evidence:** wrong-answer, repeated-submit, hint, completion, and reset checks match the specification.
+**Evidence:** checks for wrong answers, repeated Submit, hints, completion and reset all match the specification.
 
 ## C4 · Access is part of the core game
 
-All core actions must be usable by keyboard with visible focus, readable labels, and an understandable order. Explain success and failure with text as well as color. Provide a text equivalent for essential diagrams. Respect reduced-motion preferences; animation must never delay the availability of feedback or controls.
+Every core action must be possible by keyboard, with visible focus, readable labels and a sensible order. The illustrated island map always has a text equivalent, the **Ledger**: a table of every bridge and port in which roles can also be set.
 
-Keep the challenge usable on a typical laptop and a narrow browser window. Dense technical data may scroll within its own labeled container, without hiding the action buttons.
+Success, failure and port roles are explained with text and shape as well as colour. A blocked gate looks closed, not just red. Respect the reduced-motion setting: storms, falling islands and birds become static highlights with text. Animation must never delay feedback or controls.
 
-**Evidence:** a keyboard-only playthrough, a narrow-window check, and a reduced-motion check. Record what was actually checked; do not claim full accessibility certification.
+The game must be usable on a typical laptop and in a narrow browser window. Dense technical data may scroll inside its own labelled container, but the action buttons must stay visible.
+
+**Evidence:** a keyboard-only playthrough, a narrow-window check and a reduced-motion check. Record what was actually checked; do not claim full accessibility certification.
 
 ## C5 · The first version is deterministic and self-contained
 
-Ship authored content and deterministic domain logic. The game requires no account, backend, live device connection, model, or API key. AI may help write code and assets during development; its output receives the same review as any other contribution.
+The game ships authored topologies and deterministic election logic. It needs no account, backend, live device connection, AI model or API key.
 
-Runtime AI tutoring, generated questions, and free-text AI grading are stretch work. Adding them requires an explicit change to the constitution, specification, and verification approach before implementation.
+AI tools (coding agents, Blender MCP, image generation) may help build the code and art during development. Their output gets the same review as any other contribution, and its origin is recorded (see C8).
 
-**Evidence:** a clean browser session can play using only the project's static files; no external content service decides an answer.
+Runtime AI tutoring, randomly generated topologies and free-text AI grading are stretch work. Adding any of them requires an explicit change to this constitution, the specification and the verification approach before implementation.
+
+**Evidence:** a clean browser session can play using only the project's static files; no external service decides an answer.
 
 ## C6 · Content and logic can be reviewed separately
 
-Store level content, hints, sources, and difficulty in editable data. Keep domain rules separate from rendering and progress tracking. Validate data before presenting a challenge. Feedback must agree with the evaluator's reasoning; a hand-authored answer key cannot silently override the rule engine.
+Topologies, briefings, hints, sources and difficulty live in editable data. Election rules are kept separate from rendering, animation and progress tracking. Data is validated before a round is presented.
 
-Adding another challenge that uses the existing mechanic should require a data change and its checks, not a new scoring path or a new screen implementation.
+Feedback must agree with the evaluator's reasoning. A hand-written answer key cannot silently override the election engine.
 
-**Evidence:** inspect one level's data, trace one answer through the evaluator, and add a trial challenge without modifying the rule engine.
+Adding a new topology that uses an existing mechanic should need only a data change and its checks: no new scoring path and no new screen.
+
+**Evidence:** inspect one round's topology data, trace one answer through the evaluator, and add a trial topology without changing the election engine.
 
 ## C7 · Done is demonstrated
 
-Ship only the agreed scope. Requirements, plan, tasks, and README must describe the same game. A feature is complete when its acceptance criteria pass and its actual status is recorded. A screenshot, a checked task box, or the agent saying “done” is insufficient by itself.
+Ship only the agreed scope. The requirements, plan, tasks and README must all describe the same game. A feature is complete when its acceptance criteria pass and its actual status is recorded. A screenshot, a ticked task box or the agent saying "done" is not enough on its own.
 
-When time is short, reduce scope explicitly. Fix incorrect teaching and broken core interactions before adding visual effects. Keep failed and untested checks visible.
+Fix incorrect teaching and broken core interactions before adding visual effects. Keep failed and untested checks visible.
 
-**Evidence:** reproducible run/test commands, recorded verification results, a fresh-start playthrough, and a README another attendee can follow.
+**Evidence:** run and test commands anyone can repeat, recorded verification results, a playthrough from a fresh start, and a README another attendee can follow.
+
+## C8 · Art serves the lesson and has a known origin
+
+Every asset must make a rule easier to see or the world easier to read. Text labels for values are never baked into images; they are rendered as text so they stay sharp, translatable and accessible.
+
+All shipped art is original to this project or has a compatible licence. Each asset has a provenance record: tool, prompt or source file, licence and date.
+
+A page-weight budget is set in the plan and checked before release. If an asset is missing or fails to load, the game falls back to the plain schematic view, which is still fully playable.
+
+**Evidence:** the asset manifest matches the shipped files, each asset has provenance, the page-weight budget is measured, and a run with assets blocked still completes a round.
 
 ## How we change these rules
 
-For any material change, record the reason, update the affected spec and plan, and rerun analysis. A conflict with this constitution is resolved openly; the build agent must not weaken a principle merely to make its implementation pass.
+For any material change, record the reason, update the affected specification and plan, and rerun analysis. A conflict with this constitution is resolved openly. The build agent must not weaken a principle just to make its implementation pass.
